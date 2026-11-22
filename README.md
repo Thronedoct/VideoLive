@@ -4,13 +4,30 @@
 
 A video keeps playing after an agent answers. VideoLive measures whether the agent can publish an answer when the evidence supports it, keep it visible while it remains valid, and update it when the scene changes. Agents choose **ANSWER**, **WAIT**, or **REPAIR** on the stream.
 
-[Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md)
+[Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md) · [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0)
 
 ![An agent watches someone pour water and then stir a drink. It publishes the first activity and updates the displayed answer when it recognizes the second.](assets/answer-lifecycle.png)
 
 *Video frames from Perception Test, © 2022 DeepMind Technologies Limited, adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-We provide the Core-400 benchmark and scorer, evaluation records for 29 baseline configurations, and code to run MMDuet2 and train its SPOT adapter.
+## Core-400 at a glance
+
+Core-400 follows one answer lifecycle in each of 400 videos, with 100 videos each for Retention, Replacement, Withdrawal, and Formation.
+
+![Core-400 composition by lifecycle and content family, video durations by source, and total observation time per lifecycle.](assets/core400-overview.png)
+
+The ring groups videos by content: **MAN** = object manipulation, **DSP** = display and gestures, **CTL** = access and controls, **CK** = cooking procedures, and **SO** = simulated or other actions. The 360 Perception Test clips have a median duration of 6.25 seconds, while the 40 CaptainCook4D clips have a median duration of 48.29 seconds. Together they span 84.59 minutes. [Explore the per-video data.](results/composition/core400_figure_records.csv)
+
+## Results
+
+Across 29 baseline configurations, the strongest baseline completes **23.5%** of answer lifecycles. SPOT raises MMDuet2's Lifecycle Completion Score (LCS) from **3.25 to 8.50** and its Overall score from **15.44 to 25.72**. Overall averages LCS, Valid Answer Time, Understanding, and Temporal decision.
+
+| System | LCS | Valid Answer Time | Temporal decision | Overall |
+| --- | ---: | ---: | ---: | ---: |
+| MMDuet2 | 3.25 | 8.95 | 28.23 | 15.44 |
+| MMDuet2 + SPOT | 8.50 | 22.60 | 40.77 | 25.72 |
+
+The [full results](results/core400.csv) include all 29 baselines, the human reference and MMDuet2 + SPOT. The [trajectory records](results/baselines/) give individual decisions and scores, and the [interface guide](docs/interfaces.md) describes the 16 incremental configurations. The [transfer results](results/transfer.csv) compare MMDuet2, ordinary SFT and SPOT on StreamingBench, RIVER and OVO-Bench.
 
 ## Replay the published result on CPU
 
@@ -23,7 +40,7 @@ python -m videolive score --core400 --manifest configs/core400.jsonl \
   --probes results/spot-core400/probes.jsonl
 ```
 
-The replay gives a **Lifecycle Completion Score (LCS) of 8.50** and an **Overall score of 25.72**. See the [replay bundle](results/spot-core400/) for all eight metrics or the [single-trajectory example](docs/evaluation.md#try-one-trajectory) for a worked scoring example.
+See the [replay bundle](results/spot-core400/) for all eight metrics or the [single-trajectory example](docs/evaluation.md#try-one-trajectory) for a worked scoring example.
 
 ## Run SPOT on four videos
 
@@ -37,19 +54,6 @@ CUDA_VISIBLE_DEVICES=0 python -m videolive.models.run \
 ```
 
 The runner writes the agent's time-stamped decisions to `natural.jsonl` and four probe records per video to `probe.jsonl` in the output directory. In the Replacement example (`video_2139`), the recorded run publishes at 1.0 s and updates the answer at 6.5 s and 9.0 s.
-
-## Core-400
-
-Core-400 follows one answer lifecycle in each of 400 distinct videos, with 100 each for Retention, Replacement, Withdrawal and Formation. The [data behind Figure 3](results/composition/) give the content family and duration of each video.
-
-Across the 29 baseline configurations, the highest LCS is 23.50. Training MMDuet2 with SPOT raises its LCS from 3.25 to 8.50. Overall averages LCS, Valid Answer Time, Understanding, and Temporal decision.
-
-| System | LCS | Valid Answer Time | Temporal decision | Overall |
-| --- | ---: | ---: | ---: | ---: |
-| MMDuet2 | 3.25 | 8.95 | 28.23 | 15.44 |
-| MMDuet2 + SPOT | 8.50 | 22.60 | 40.77 | 25.72 |
-
-The [full results](results/core400.csv) include all 29 baselines, the human reference and MMDuet2 + SPOT. The [trajectory records](results/baselines/) give individual decisions and scores, and the [interface guide](docs/interfaces.md) describes the 16 incremental configurations. The [transfer results](results/transfer.csv) compare MMDuet2, ordinary SFT and SPOT on StreamingBench, RIVER and OVO-Bench.
 
 ## License
 
