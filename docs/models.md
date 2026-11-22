@@ -1,0 +1,53 @@
+# Run MMDuet2
+
+The native adapter streams video at 2 FPS and uses the upstream proactive inference client to retain conversation history and visual state. At each decision, a text reply publishes or updates the displayed answer. The native silence token `NO REPLY` leaves the display unchanged. At the first natural decision (500 ms, or the end of a shorter clip), the model receives the question and all frames observed so far. Subsequent decisions receive new frames and the current displayed answer.
+
+## Install the optional model environment
+
+Use Linux, Python 3.10, a CUDA-capable GPU with bfloat16 support, and a separate environment for the model. The evaluation replay runs independently of these dependencies.
+
+```bash
+python3.10 -m venv .venv-model
+source .venv-model/bin/activate
+python -m pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install 'numpy<2' transformers==4.49.0 accelerate==1.3.0 peft==0.14.0 \
+  'qwen-vl-utils[decord]==0.0.8' opencv-python-headless==4.11.0.86 pillow six
+python -m pip install -e .
+git clone https://github.com/yellow-binary-tree/MMDuet2.git external/MMDuet2
+git -C external/MMDuet2 checkout 7bd91d5239adcb273df0977bc6c23faff950912c
+huggingface-cli download wangyueqian/MMDuet2 --local-dir checkpoints/MMDuet2
+```
+
+Set `DATA_ROOT` as described in the [data guide](data.md). `--weights` points to the checkpoint directory containing model shards and tokenizer files. `--upstream` points to the matching checkout's `proactive_eval` directory. The native implementation uses PyTorch SDPA. Each GPU process should see its own device as `cuda:0`.
+
+## Collect a run
+
+From the repository root, create a one-trajectory input to exercise the full inference and scoring path. Use a new output directory for each run.
+
+```bash
+mkdir -p outputs
+head -n 1 configs/core400.jsonl > outputs/one.jsonl
+CUDA_VISIBLE_DEVICES=0 python -m videolive.models.run \
+  --manifest outputs/one.jsonl --weights checkpoints/MMDuet2 \
+  --upstream external/MMDuet2/proactive_eval --data-root "$DATA_ROOT" \
+  --cache outputs/core-frames --output outputs/mmduet2-one
+```
+
+For all 400 trajectories, pass `--manifest configs/core400.jsonl`. For the supplied SPOT weights, unpack `VideoLive-SPOT-adapter.zip` under `checkpoints/` and add `--adapter checkpoints/SPOT`. For a locally trained adapter, pass `--adapter outputs/spot/update-4190/adapter`. Completed episodes are saved individually. To continue an interrupted run, repeat its command with `--resume` using the same model and media. Frame caches are shared by base and adapted runs. The cache uses episode-relative timestamps and can also be populated from existing 2 FPS JPEGs at `<cache>/<trajectory_id>/frames/frame_<time_ms:08d>.jpg`. Use a cache made from the same manifest and source media.
+
+The output contains two JSONL files.
+
+| File | Contents |
+| --- | --- |
+| `natural.jsonl` | Decisions in an uninterrupted session, plus the episode end. A final tick at a non-grid clip end can use the accumulated history. |
+| `probe.jsonl` | Four annotated phases per trajectory. Each applicable content query starts a fresh session with the prefix through the query time. A separate action session proceeds through the four phases in sequence. |
+
+To score these outputs, follow the [evaluation guide](evaluation.md), supplying the same manifest used for collection. For example, export independent judge questions with
+
+```bash
+python -m videolive judge-tasks --manifest outputs/one.jsonl \
+  --traces outputs/mmduet2-one/natural.jsonl --probes outputs/mmduet2-one/probe.jsonl \
+  --output outputs/mmduet2-one/tasks.jsonl
+```
+
+The public implementation covers the native MMDuet2 interface and its trained adapter. The [interface inventory](interfaces.md) describes the other systems evaluated in the paper.

@@ -1,0 +1,57 @@
+{
+  "purpose": "Descriptive content grouping for Figure 3, not a new benchmark task taxonomy.",
+  "anchor_rule": {
+    "stable": "reference_answer_before",
+    "a_to_b": "reference_answer_after",
+    "a_to_none": "reference_answer_before",
+    "none_to_a": "reference_answer_after"
+  },
+  "families": [
+    {
+      "id": "handling", "code": "MAN", "name": "Object manipulation",
+      "labels": [
+        "Putting something into something", "Mixing something with something",
+        "Folding something", "Moving object(s) around", "Shuffling objects",
+        "Pouring something from something into something", "Tying something",
+        "Launching something", "Putting something on top of something",
+        "Lifting something and placing it back down",
+        "Writing or drawing something on a piece of paper",
+        "Hitting something against/with something", "Rotating something",
+        "Tearing something into pieces", "Unfolding something", "Breaking something",
+        "Crumpling something", "Juggling something", "Taking something out of something",
+        "Drinking something from something", "Holding something in a state",
+        "Ironing something", "Jingling something", "Pushing something"
+      ]
+    },
+    {
+      "id": "display", "code": "DSP", "name": "Display and gestures",
+      "labels": [
+        "Showing something to the camera", "Browsing through something",
+        "Indicating a region with the hand", "Clapping hands"
+      ]
+    },
+    {
+      "id": "control", "code": "CTL", "name": "Access and controls",
+      "labels": [
+        "Closing something", "Opening something", "Turning something on",
+        "Buttoning up a button", "Turning something off", "Covering something with something",
+        "Clicking something", "Plugging something into something",
+        "Unplugging something from something", "Trying to close something but something prevents that"
+      ]
+    },
+    {
+      "id": "cooking", "code": "CK", "name": "Cooking procedures",
+      "source_dataset": "captaincook4d"
+    },
+    {
+      "id": "simulated_other", "code": "SO", "name": "Simulated / other actions",
+      "labels": [
+        "Pretending to cover something", "Pretending to iron something",
+        "Pretending to pour from something into something", "Pretending to put something into something",
+        "Pretending to drink from something", "Pretending to mix", "Pretending to open something",
+        "Pretending to unplug something from something", "Pretending to write or draw on a piece of paper",
+        "Other"
+      ]
+    }
+  ]
+}

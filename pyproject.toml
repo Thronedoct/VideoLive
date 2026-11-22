@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videolive"
+version = "0.1.0"
+description = "Stateful evaluation of streaming audio-visual agents"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt"]
+requires-python = ">=3.10"
+
+[project.scripts]
+videolive = "videolive.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["videolive", "videolive.*"]
+
+[tool.setuptools.package-data]
+"videolive.training" = ["spot_schedule.json.gz"]

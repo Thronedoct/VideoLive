@@ -1,0 +1,29 @@
+{
+  "trajectories": 400,
+  "by_lifecycle": {
+    "a_to_none": 100,
+    "none_to_a": 100,
+    "a_to_b": 100,
+    "stable": 100
+  },
+  "denominators": {
+    "lcs": 400,
+    "initial_answer": 400,
+    "stability": 100,
+    "adaptivity": 300,
+    "vat": 400,
+    "understanding": 400,
+    "decision": 400,
+    "overall": 400
+  },
+  "metrics": {
+    "lcs": 8.5,
+    "initial_answer": 22.25,
+    "stability": 27,
+    "adaptivity": 2.6666666666666665,
+    "vat": 22.600584991088535,
+    "understanding": 30.999999999999996,
+    "decision": 40.770833333333336,
+    "overall": 25.717854581105467
+  }
+}

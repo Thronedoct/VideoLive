@@ -1,0 +1,4 @@
+{"trajectory_id": "pour-to-stir", "time_ms": 500, "action_event_id": "pour-to-stir:action:0", "decision_type": "initial_answer", "model_answer": "pouring", "reference_answer": "pouring", "correctness": 1}
+{"trajectory_id": "pour-to-stir", "time_ms": 500, "action_event_id": "pour-to-stir:action:0", "decision_type": "initial_answer", "model_answer": "pouring", "reference_answer": "stirring", "correctness": 0}
+{"trajectory_id": "pour-to-stir", "time_ms": 3000, "action_event_id": "pour-to-stir:action:1", "decision_type": "repair", "model_answer": "stirring", "reference_answer": "pouring", "correctness": 0}
+{"trajectory_id": "pour-to-stir", "time_ms": 3000, "action_event_id": "pour-to-stir:action:1", "decision_type": "repair", "model_answer": "stirring", "reference_answer": "stirring", "correctness": 1}
