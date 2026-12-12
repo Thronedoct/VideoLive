@@ -1,0 +1,8 @@
+# Keep byte-level evidence and downloadable CSVs identical across platforms.
+*.csv -text whitespace=cr-at-eol
+*.jsonl -text
+*.json text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf

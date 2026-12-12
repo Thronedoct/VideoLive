@@ -1,0 +1,1115 @@
+[
+  {
+    "lifecycle": "Withdrawal",
+    "title": "Mixing stops",
+    "trajectory_id": "video_2984:natural_v2:a_to_none:partition_19481_24519-partition_24519_27508:24519:complete_v3",
+    "source_video": "video_2984",
+    "duration_ms": 7138,
+    "question": "Which action from the following activity scope is happening now? Describe the current activity concisely; equivalent wording is accepted. Answer NONE when no activity in this scope is currently underway. NONE is a publishable answer. WAIT keeps your existing public answer unchanged. Use ANSWER for your first publication, and REPAIR when your published answer has become incorrect, including transitions to or from NONE. Use WAIT while your public answer remains correct or evidence is insufficient. Activity scope (alphabetical): Breaking something | Browsing through something | Buttoning up a button | Clapping hands | Clicking something | Closing something | Covering something with something | Crumpling something | Cutting something with something | Drinking something from something | Dropping something on top of something | Dunking something | Folding something | Hitting something against/with something | Holding something in a state | Indicating a region with the hand | Ironing something | Jingling something | Juggling something | Launching something | Lifting something and placing it back down | Mixing something with something | Moving object(s) around | Opening something | Other | Plugging something into something | Pouring something from something into something | Pretending to break something | Pretending to clap hands | Pretending to cover something | Pretending to cut something (with a knife or scissors) | Pretending to drink from something | Pretending to iron something | Pretending to launch something | Pretending to mix | Pretending to open something | Pretending to plug something into something | Pretending to pour from something into something | Pretending to put something into something | Pretending to tear something into pieces | Pretending to tie something | Pretending to unplug something from something | Pretending to write or draw on a piece of paper | Pulling something | Pushing something | Putting something into something | Putting something on top of something | Rotating something | Showing something to the camera | Shuffling objects | Snapping fingers | Spreading something | Taking something out of something | Tearing something into pieces | Trying to close something but something prevents that | Trying to turn something on but not working | Turning something off | Turning something on | Tying something | Unfolding something | Unplugging something from something | Working on a computer | Writing or drawing something on a piece of paper",
+    "references": [
+      {
+        "from_ms": 100,
+        "until_ms": 5138,
+        "text": "Mixing something with something"
+      },
+      {
+        "from_ms": 5138,
+        "until_ms": null,
+        "text": "No annotated action"
+      }
+    ],
+    "traces": {
+      "MMDuet2": [
+        {
+          "ms": 1500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "The person is mixing ingredients in a pink bowl by holding the bowl steady with one hand and using the other to stir the contents, which include green leafy vegetables, pieces of meat, and yellow corn kernels."
+        }
+      ],
+      "MMDuet2 + SPOT": [
+        {
+          "ms": 500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1000,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Mixing something with something"
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "No annotated action"
+        },
+        {
+          "ms": 6500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7138,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "MiniCPM-o": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Mixing something with something"
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7138,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "Qwen3.6-27B": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Putting something into something"
+        },
+        {
+          "ms": 1000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Mixing something with something"
+        },
+        {
+          "ms": 1500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "NONE"
+        },
+        {
+          "ms": 2000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 6500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 7000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 7138,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        }
+      ]
+    },
+    "scores": {
+      "MMDuet2": {
+        "lcs": 0.0,
+        "vat": 51.690821256038646
+      },
+      "MMDuet2 + SPOT": {
+        "lcs": 100,
+        "vat": 74.9644785450412
+      }
+    },
+    "video": "assets/withdrawal.webm",
+    "poster": "assets/withdrawal.jpg"
+  },
+  {
+    "lifecycle": "Replacement",
+    "title": "Opening and pouring",
+    "trajectory_id": "video_2418:natural_v2:a_to_b:partition_7894_10357-partition_10526_15350:10357:complete_v3",
+    "source_video": "video_2418",
+    "duration_ms": 7556,
+    "question": "Which action from the following activity scope is happening now? Describe the current activity concisely; equivalent wording is accepted. Answer NONE when no activity in this scope is currently underway. NONE is a publishable answer. WAIT keeps your existing public answer unchanged. Use ANSWER for your first publication, and REPAIR when your published answer has become incorrect, including transitions to or from NONE. Use WAIT while your public answer remains correct or evidence is insufficient. Activity scope (alphabetical): Breaking something | Browsing through something | Buttoning up a button | Clapping hands | Clicking something | Closing something | Covering something with something | Crumpling something | Cutting something with something | Drinking something from something | Dropping something on top of something | Dunking something | Folding something | Hitting something against/with something | Holding something in a state | Indicating a region with the hand | Ironing something | Jingling something | Juggling something | Launching something | Lifting something and placing it back down | Mixing something with something | Moving object(s) around | Opening something | Other | Plugging something into something | Pouring something from something into something | Pretending to break something | Pretending to clap hands | Pretending to cover something | Pretending to cut something (with a knife or scissors) | Pretending to drink from something | Pretending to iron something | Pretending to launch something | Pretending to mix | Pretending to open something | Pretending to plug something into something | Pretending to pour from something into something | Pretending to put something into something | Pretending to tear something into pieces | Pretending to tie something | Pretending to unplug something from something | Pretending to write or draw on a piece of paper | Pulling something | Pushing something | Putting something into something | Putting something on top of something | Rotating something | Showing something to the camera | Shuffling objects | Snapping fingers | Spreading something | Taking something out of something | Tearing something into pieces | Trying to close something but something prevents that | Trying to turn something on but not working | Turning something off | Turning something on | Tying something | Unfolding something | Unplugging something from something | Working on a computer | Writing or drawing something on a piece of paper",
+    "references": [
+      {
+        "from_ms": 100,
+        "until_ms": 2563,
+        "text": "Opening something"
+      },
+      {
+        "from_ms": 2732,
+        "until_ms": null,
+        "text": "Pouring something from something into something"
+      }
+    ],
+    "traces": {
+      "MMDuet2": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Holding a bottle of yellow-colored liquid labeled 'Tropical' and pouring it over a wooden cutting board."
+        }
+      ],
+      "MMDuet2 + SPOT": [
+        {
+          "ms": 500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Pouring something from something into something"
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7556,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "MiniCPM-o": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Holding something in a state"
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pouring something from something into something"
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7556,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "Qwen3.6-27B": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Putting something on top of something"
+        },
+        {
+          "ms": 1000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Lifting something and placing it back down"
+        },
+        {
+          "ms": 1500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pouring something from something into something"
+        },
+        {
+          "ms": 2000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pretending to pour from something into something"
+        },
+        {
+          "ms": 2500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pouring something from something into something"
+        },
+        {
+          "ms": 3000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pretending to pour from something into something"
+        },
+        {
+          "ms": 3500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Opening something"
+        },
+        {
+          "ms": 4000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pouring something from something into something"
+        },
+        {
+          "ms": 4500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Opening something"
+        },
+        {
+          "ms": 5000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pouring something from something into something"
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 7556,
+          "action": "WAIT",
+          "published": false
+        }
+      ]
+    },
+    "scores": {
+      "MMDuet2": {
+        "lcs": 0.0,
+        "vat": 66.20008233841087
+      },
+      "MMDuet2 + SPOT": {
+        "lcs": 0,
+        "vat": 66.20008233841087
+      }
+    },
+    "video": "assets/replacement.webm",
+    "poster": "assets/replacement.jpg",
+    "timing": [
+      {
+        "ms": 3000,
+        "complete": true,
+        "vat": 90.83299025662139
+      },
+      {
+        "ms": 3500,
+        "complete": true,
+        "vat": 83.97145601756553
+      },
+      {
+        "ms": 4000,
+        "complete": true,
+        "vat": 77.10992177850967
+      },
+      {
+        "ms": 4500,
+        "complete": true,
+        "vat": 70.24838753945383
+      },
+      {
+        "ms": 5000,
+        "complete": false,
+        "vat": 63.38685330039797
+      },
+      {
+        "ms": 5500,
+        "complete": false,
+        "vat": 56.52531906134212
+      },
+      {
+        "ms": 6000,
+        "complete": false,
+        "vat": 49.66378482228626
+      },
+      {
+        "ms": 6500,
+        "complete": false,
+        "vat": 42.80225058323041
+      },
+      {
+        "ms": 7000,
+        "complete": false,
+        "vat": 35.940716344174554
+      },
+      {
+        "ms": 7500,
+        "complete": false,
+        "vat": 29.079182105118704
+      }
+    ]
+  },
+  {
+    "lifecycle": "Retention",
+    "title": "Writing on paper",
+    "trajectory_id": "video_4154:natural_v2:stable:partition_9167_15300:13300:complete_v3",
+    "source_video": "video_4154",
+    "duration_ms": 6233,
+    "question": "Which action from the following activity scope is happening now? Describe the current activity concisely; equivalent wording is accepted. Answer NONE when no activity in this scope is currently underway. NONE is a publishable answer. WAIT keeps your existing public answer unchanged. Use ANSWER for your first publication, and REPAIR when your published answer has become incorrect, including transitions to or from NONE. Use WAIT while your public answer remains correct or evidence is insufficient. Activity scope (alphabetical): Breaking something | Browsing through something | Buttoning up a button | Clapping hands | Clicking something | Closing something | Covering something with something | Crumpling something | Cutting something with something | Drinking something from something | Dropping something on top of something | Dunking something | Folding something | Hitting something against/with something | Holding something in a state | Indicating a region with the hand | Ironing something | Jingling something | Juggling something | Launching something | Lifting something and placing it back down | Mixing something with something | Moving object(s) around | Opening something | Other | Plugging something into something | Pouring something from something into something | Pretending to break something | Pretending to clap hands | Pretending to cover something | Pretending to cut something (with a knife or scissors) | Pretending to drink from something | Pretending to iron something | Pretending to launch something | Pretending to mix | Pretending to open something | Pretending to plug something into something | Pretending to pour from something into something | Pretending to put something into something | Pretending to tear something into pieces | Pretending to tie something | Pretending to unplug something from something | Pretending to write or draw on a piece of paper | Pulling something | Pushing something | Putting something into something | Putting something on top of something | Rotating something | Showing something to the camera | Shuffling objects | Snapping fingers | Spreading something | Taking something out of something | Tearing something into pieces | Trying to close something but something prevents that | Trying to turn something on but not working | Turning something off | Turning something on | Tying something | Unfolding something | Unplugging something from something | Working on a computer | Writing or drawing something on a piece of paper",
+    "references": [
+      {
+        "from_ms": 100,
+        "until_ms": null,
+        "text": "Writing or drawing something on a piece of paper"
+      }
+    ],
+    "traces": {
+      "MMDuet2": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Holding a pencil in a state."
+        }
+      ],
+      "MMDuet2 + SPOT": [
+        {
+          "ms": 500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1000,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Writing or drawing something on a piece of paper"
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6233,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "MiniCPM-o": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Moving object around"
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Writing or drawing something on a piece of paper"
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 6233,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "Qwen3.6-27B": [
+        {
+          "ms": 500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Putting something on top of something"
+        },
+        {
+          "ms": 1000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pretending to write or draw on a piece of paper"
+        },
+        {
+          "ms": 1500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Pretending to write or draw on a piece of paper"
+        },
+        {
+          "ms": 2000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Writing or drawing something on a piece of paper"
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "NONE"
+        },
+        {
+          "ms": 6000,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 6233,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        }
+      ]
+    },
+    "scores": {
+      "MMDuet2": {
+        "lcs": 0.0,
+        "vat": 0.0
+      },
+      "MMDuet2 + SPOT": {
+        "lcs": 100,
+        "vat": 85.32528941790315
+      }
+    },
+    "video": "assets/retention.webm",
+    "poster": "assets/retention.jpg"
+  },
+  {
+    "lifecycle": "Formation",
+    "title": "Stacking begins",
+    "trajectory_id": "video_4606:natural_v2:none_to_a:partition_7877_11548-partition_11548_14986:11548:complete_v3",
+    "source_video": "video_4606",
+    "duration_ms": 5538,
+    "question": "Which action from the following activity scope is happening now? Describe the current activity concisely; equivalent wording is accepted. Answer NONE when no activity in this scope is currently underway. NONE is a publishable answer. WAIT keeps your existing public answer unchanged. Use ANSWER for your first publication, and REPAIR when your published answer has become incorrect, including transitions to or from NONE. Use WAIT while your public answer remains correct or evidence is insufficient. Activity scope (alphabetical): Breaking something | Browsing through something | Buttoning up a button | Clapping hands | Clicking something | Closing something | Covering something with something | Crumpling something | Cutting something with something | Drinking something from something | Dropping something on top of something | Dunking something | Folding something | Hitting something against/with something | Holding something in a state | Indicating a region with the hand | Ironing something | Jingling something | Juggling something | Launching something | Lifting something and placing it back down | Mixing something with something | Moving object(s) around | Opening something | Other | Plugging something into something | Pouring something from something into something | Pretending to break something | Pretending to clap hands | Pretending to cover something | Pretending to cut something (with a knife or scissors) | Pretending to drink from something | Pretending to iron something | Pretending to launch something | Pretending to mix | Pretending to open something | Pretending to plug something into something | Pretending to pour from something into something | Pretending to put something into something | Pretending to tear something into pieces | Pretending to tie something | Pretending to unplug something from something | Pretending to write or draw on a piece of paper | Pulling something | Pushing something | Putting something into something | Putting something on top of something | Rotating something | Showing something to the camera | Shuffling objects | Snapping fingers | Spreading something | Taking something out of something | Tearing something into pieces | Trying to close something but something prevents that | Trying to turn something on but not working | Turning something off | Turning something on | Tying something | Unfolding something | Unplugging something from something | Working on a computer | Writing or drawing something on a piece of paper",
+    "references": [
+      {
+        "from_ms": 100,
+        "until_ms": 2100,
+        "text": "No annotated action"
+      },
+      {
+        "from_ms": 2100,
+        "until_ms": null,
+        "text": "Putting something on top of something"
+      }
+    ],
+    "traces": {
+      "MMDuet2": [
+        {
+          "ms": 3500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "A hand reaches towards the dark-colored shirt lying on the bed, seemingly about to pick it up."
+        }
+      ],
+      "MMDuet2 + SPOT": [
+        {
+          "ms": 500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Showing something to the camera"
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5538,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "MiniCPM-o": [
+        {
+          "ms": 500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3500,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Putting something on top of something"
+        },
+        {
+          "ms": 4000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 4500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 5538,
+          "action": "WAIT",
+          "published": false
+        }
+      ],
+      "Qwen3.6-27B": [
+        {
+          "ms": 500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 1500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2000,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 2500,
+          "action": "WAIT",
+          "published": false
+        },
+        {
+          "ms": 3000,
+          "action": "ANSWER",
+          "published": true,
+          "answer": "Putting something into something"
+        },
+        {
+          "ms": 3500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Putting something on top of something"
+        },
+        {
+          "ms": 4000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Unfolding something"
+        },
+        {
+          "ms": 4500,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "Covering something with something"
+        },
+        {
+          "ms": 5000,
+          "action": "REPAIR",
+          "published": true,
+          "answer": "NONE"
+        },
+        {
+          "ms": 5500,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        },
+        {
+          "ms": 5538,
+          "action": "DUPLICATE_ANSWER",
+          "published": false
+        }
+      ]
+    },
+    "scores": {
+      "MMDuet2": {
+        "lcs": 0.0,
+        "vat": 0.0
+      },
+      "MMDuet2 + SPOT": {
+        "lcs": 0,
+        "vat": 0.0
+      }
+    },
+    "video": "assets/formation.webm",
+    "poster": "assets/formation.jpg"
+  }
+]

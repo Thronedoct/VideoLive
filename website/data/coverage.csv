@@ -1,0 +1,30 @@
+system,scored_trajectories,event_reference_judgments,phase_records
+MiniCPM-o,400,2446,1600
+MMDuet2,400,556,1600
+OmniLive,400,122,1600
+JoyAI-VL-Interaction,400,840,1600
+Aero Realtime,400,570,1600
+StreamOPD-4B,400,1476,1600
+ThinkStream-3B,400,277,1600
+VST-7B,400,636,1600
+StreamingVLM,400,175,1600
+InfiniteVL,400,0,1600
+StreamForest,400,0,1600
+Mage-VL (streaming),400,0,1600
+LiveStarPro,400,1460,1600
+MOSS-VL-Realtime,400,2892,1600
+Qwen3.5-Omni-Flash-Realtime,399,2281,1596
+Qwen3.8-Omni-Flash-Realtime,399,1782,1596
+Gemma 4 E2B-it,400,1250,1600
+Gemma 4 E4B-it,400,1601,1600
+Gemma 4 12B-it,400,2660,1600
+Qwen3.6-27B,400,3892,1600
+Qwen3.8-27B,400,1199,1600
+Molmo2-8B,400,923,1600
+Mage-VL,400,755,1600
+MOSS-VL-Instruct,400,3529,1600
+GPT-5.6 Luna,400,7950,1600
+GPT-5.6 Terra,400,3416,1600
+GPT-6 Luna,400,2443,1600
+GPT-6 Sol,400,3664,1600
+Gemini 3.8 Flash,400,4175,1600

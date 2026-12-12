@@ -1,0 +1,615 @@
+{
+  "video_2418": {
+    "MiniCPM-o": [
+      {
+        "ms": 500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Holding something in a state"
+      },
+      {
+        "ms": 1000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 4000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 4500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 5000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pouring something from something into something"
+      },
+      {
+        "ms": 5500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7556,
+        "action": "WAIT",
+        "published": false
+      }
+    ],
+    "Qwen3.6-27B": [
+      {
+        "ms": 500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Putting something on top of something"
+      },
+      {
+        "ms": 1000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Lifting something and placing it back down"
+      },
+      {
+        "ms": 1500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pouring something from something into something"
+      },
+      {
+        "ms": 2000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pretending to pour from something into something"
+      },
+      {
+        "ms": 2500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pouring something from something into something"
+      },
+      {
+        "ms": 3000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pretending to pour from something into something"
+      },
+      {
+        "ms": 3500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Opening something"
+      },
+      {
+        "ms": 4000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pouring something from something into something"
+      },
+      {
+        "ms": 4500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Opening something"
+      },
+      {
+        "ms": 5000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pouring something from something into something"
+      },
+      {
+        "ms": 5500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7556,
+        "action": "WAIT",
+        "published": false
+      }
+    ]
+  },
+  "video_4154": {
+    "MiniCPM-o": [
+      {
+        "ms": 500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Moving object around"
+      },
+      {
+        "ms": 1000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 2000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Writing or drawing something on a piece of paper"
+      },
+      {
+        "ms": 2500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6233,
+        "action": "WAIT",
+        "published": false
+      }
+    ],
+    "Qwen3.6-27B": [
+      {
+        "ms": 500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Putting something on top of something"
+      },
+      {
+        "ms": 1000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pretending to write or draw on a piece of paper"
+      },
+      {
+        "ms": 1500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Pretending to write or draw on a piece of paper"
+      },
+      {
+        "ms": 2000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Writing or drawing something on a piece of paper"
+      },
+      {
+        "ms": 2500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "NONE"
+      },
+      {
+        "ms": 6000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 6233,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      }
+    ]
+  },
+  "video_2984": {
+    "MiniCPM-o": [
+      {
+        "ms": 500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Mixing something with something"
+      },
+      {
+        "ms": 1000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 6500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 7138,
+        "action": "WAIT",
+        "published": false
+      }
+    ],
+    "Qwen3.6-27B": [
+      {
+        "ms": 500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Putting something into something"
+      },
+      {
+        "ms": 1000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Mixing something with something"
+      },
+      {
+        "ms": 1500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "NONE"
+      },
+      {
+        "ms": 2000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 2500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 3500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 4000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 4500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 5000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 5500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 6000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 6500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 7000,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 7138,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      }
+    ]
+  },
+  "video_4606": {
+    "MiniCPM-o": [
+      {
+        "ms": 500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3500,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Putting something on top of something"
+      },
+      {
+        "ms": 4000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 4500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 5538,
+        "action": "WAIT",
+        "published": false
+      }
+    ],
+    "Qwen3.6-27B": [
+      {
+        "ms": 500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 1500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2000,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 2500,
+        "action": "WAIT",
+        "published": false
+      },
+      {
+        "ms": 3000,
+        "action": "ANSWER",
+        "published": true,
+        "answer": "Putting something into something"
+      },
+      {
+        "ms": 3500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Putting something on top of something"
+      },
+      {
+        "ms": 4000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Unfolding something"
+      },
+      {
+        "ms": 4500,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "Covering something with something"
+      },
+      {
+        "ms": 5000,
+        "action": "REPAIR",
+        "published": true,
+        "answer": "NONE"
+      },
+      {
+        "ms": 5500,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      },
+      {
+        "ms": 5538,
+        "action": "DUPLICATE_ANSWER",
+        "published": false
+      }
+    ]
+  }
+}

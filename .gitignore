@@ -6,6 +6,9 @@ __pycache__/
 /.venv-model/
 /external/
 /checkpoints/
+/node_modules/
+/_site/
+/VideoLive.html
 build/
 dist/
 .env

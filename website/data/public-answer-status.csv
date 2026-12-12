@@ -1,0 +1,18 @@
+system,recognized_cases,correct,incorrect,unpublished
+All 16 interfaces,389,131,104,154
+MiniCPM-o,21,11,10,0
+OmniLive,32,0,1,31
+JoyAI-VL-Interaction,12,1,11,0
+Aero Realtime,40,20,7,13
+StreamOPD-4B,26,18,8,0
+ThinkStream-3B,7,4,0,3
+VST-7B,19,9,9,1
+StreamingVLM,0,0,0,0
+InfiniteVL,6,0,0,6
+StreamForest,0,0,0,0
+Mage-VL (streaming),77,0,0,77
+LiveStarPro,56,36,20,0
+MOSS-VL-Realtime,6,2,3,1
+Qwen3.5-Omni-Flash-Realtime,18,11,6,1
+Qwen3.8-Omni-Flash-Realtime,26,15,11,0
+MMDuet2,43,4,18,21

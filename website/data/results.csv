@@ -1,0 +1,32 @@
+system,interface,lcs,initial_answer,stability,adaptivity,vat,understanding,decision,overall
+Human,Human reference,19.00,40.00,28.00,22.67,43.04,40.67,42.51,36.30
+MiniCPM-o,Incremental,3.50,13.25,16.00,0.00,14.62,23.42,19.35,15.22
+OmniLive,Incremental,0.00,1.00,0.00,0.00,0.37,16.25,22.06,9.67
+JoyAI-VL-Interaction,Incremental,4.00,26.00,17.00,0.00,11.67,26.25,26.21,17.03
+Aero Realtime,Incremental,4.00,14.75,16.00,0.00,11.17,19.25,10.98,11.35
+StreamOPD-4B,Incremental,7.50,22.75,31.00,0.33,23.72,24.25,23.71,19.79
+ThinkStream-3B,Incremental,1.75,7.75,7.00,0.00,4.05,4.33,23.38,8.38
+VST-7B,Incremental,4.75,11.50,19.00,0.00,11.17,12.25,6.08,8.56
+StreamingVLM,Incremental,0.25,1.25,1.00,0.00,0.28,0.42,22.31,5.81
+InfiniteVL,Incremental,0.00,0.00,0.00,0.00,0.00,2.83,21.92,6.19
+StreamForest,Incremental,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+Mage-VL (streaming),Incremental,0.00,0.00,0.00,0.00,0.00,27.58,22.00,12.40
+LiveStarPro,Incremental,5.50,24.50,21.00,3.00,18.90,26.83,19.88,17.78
+MOSS-VL-Realtime,Incremental,2.00,7.50,8.00,0.00,6.57,5.50,7.08,5.29
+Qwen3.5-Omni-Flash-Realtime,Incremental,10.78,27.57,47.00,0.67,24.16,24.90,25.96,21.45
+Qwen3.8-Omni-Flash-Realtime,Incremental,14.79,38.10,38.00,12.71,36.82,37.26,42.34,32.80
+MMDuet2,Incremental,3.25,12.75,13.00,0.00,8.95,21.33,28.23,15.44
+MMDuet2 + SPOT,Incremental,8.50,22.25,27.00,2.67,22.60,31.00,40.77,25.72
+Gemma 4 E2B-it,Causal-prefix,3.00,6.25,12.00,0.00,5.52,8.33,21.50,9.59
+Gemma 4 E4B-it,Causal-prefix,2.00,7.75,9.00,0.00,7.59,9.33,24.54,10.87
+Gemma 4 12B-it,Causal-prefix,3.25,15.00,17.00,1.00,15.80,21.92,31.77,18.18
+Qwen3.6-27B,Causal-prefix,3.75,29.00,9.00,3.67,21.96,35.25,18.92,19.97
+Qwen3.8-27B,Causal-prefix,17.00,35.00,58.00,6.00,29.76,31.17,37.62,28.89
+Molmo2-8B,Causal-prefix,4.00,11.50,18.00,0.00,10.70,19.08,19.08,13.22
+Mage-VL,Causal-prefix,4.00,26.00,16.00,0.00,16.86,22.17,17.21,15.06
+MOSS-VL-Instruct,Causal-prefix,6.25,18.00,25.00,0.00,15.76,32.08,16.38,17.62
+GPT-5.6 Luna,Causal-prefix,13.25,29.00,34.00,13.00,35.12,34.50,23.58,26.61
+GPT-5.6 Terra,Causal-prefix,20.75,38.75,45.00,19.00,41.22,38.00,30.00,32.49
+GPT-6 Luna,Causal-prefix,9.25,31.75,37.00,7.67,29.49,35.83,20.21,23.70
+GPT-6 Sol,Causal-prefix,20.75,36.75,48.00,20.00,42.14,40.67,34.27,34.46
+Gemini 3.8 Flash,Causal-prefix,23.50,40.50,24.00,26.00,45.04,39.92,37.69,36.54

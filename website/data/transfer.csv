@@ -1,0 +1,4 @@
+system,streamingbench_timing_f1,streamingbench_precision,streamingbench_early_pct,river_content_coverage,ovo_crr_no_f1,ovo_ssr_no_f1
+MMDuet2,35.97,38.71,50.80,37.57,48.28,47.50
+MMDuet2 + ordinary SFT,42.56,50.27,40.76,40.75,47.57,46.23
+MMDuet2 + SPOT,43.50,53.18,26.80,64.79,53.06,50.16

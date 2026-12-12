@@ -1,0 +1,60 @@
+{
+  "results_table": "main_results_reader_v4.tex",
+  "results_table_sha256": "083c4a209ac1cd605c13ed3c438cf23d2c97e5eded8395c32e942a10d3174c34",
+  "paper": "https://openreview.net/forum?id=bLx8SNwU8u",
+  "cases": [
+    {
+      "source_video": "video_2418",
+      "source_start_ms": 7794,
+      "duration_ms": 7556,
+      "source_video_sha256": "5cb3de0736f7dc40300cb7366e6bd343dbed83d67cf7b8f317ab3c1bc883a4b2",
+      "natural_trace_sha256": {
+        "MiniCPM-o": "82743023de3e09d866ba7376d0cd4927d88704c2c85901d989a0a141db4c6d61",
+        "Qwen3.6-27B": "fcf9e1ed72c54db60fbf57262c3866a46388e0bfe16e31d005a485967b982298"
+      }
+    },
+    {
+      "source_video": "video_4154",
+      "source_start_ms": 9067,
+      "duration_ms": 6233,
+      "source_video_sha256": "b7b0b2ef2c4a8c567b9f283d7ab77a5f3e0c684ce2c28ad6a75f3bfd118263bd",
+      "natural_trace_sha256": {
+        "MiniCPM-o": "9d8949c044246d003748888fa8b3959e6c97435c31516b3a1ffa2bc4b7284255",
+        "Qwen3.6-27B": "48d3cb73a81d4c727b4c32fef98df9149964fa9ef6aecbeeeea86b0bf5a6ea9a"
+      }
+    },
+    {
+      "source_video": "video_2984",
+      "source_start_ms": 19381,
+      "duration_ms": 7138,
+      "source_video_sha256": "f6d7fca88e7917a511a2bc8bd8f29d5cd4689cac452a8477bf68efde34c08cb1",
+      "natural_trace_sha256": {
+        "MiniCPM-o": "5f9bd3e045db3439de41cbf7ef4b611201dfc1712b1a7d075540719d69cee3c9",
+        "Qwen3.6-27B": "05f002d5ea1031ee0123796b2e3905813c935f651aa0e114196134766fb08451"
+      }
+    },
+    {
+      "source_video": "video_4606",
+      "source_start_ms": 9448,
+      "duration_ms": 5538,
+      "source_video_sha256": "7f01ab273fd2579d322e60e579e763b9ee9d69ac406e72980deafb5a38984c20",
+      "natural_trace_sha256": {
+        "MiniCPM-o": "72c39d4c42790ddc4189f8545f10bb6b606033b9e95b1a0cadadd1d8385de605",
+        "Qwen3.6-27B": "e58b6f37628ea97de42c22a035b2bf299f78f269fc91f15019835734681f406c"
+      }
+    }
+  ],
+  "media_credit": "Perception Test, © 2022 DeepMind Technologies Limited",
+  "media_source": "https://github.com/google-deepmind/perception_test",
+  "media_license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Time excerpts, scaled and transcoded to WebM. Posters extracted from excerpts.",
+  "release_sha256": {
+    "configs/core400.jsonl": "eedd0aa355aa758bae50b52164690ce8218dff6e0f83e498354f99ce9b2b8516",
+    "results/core400.csv": "a7c86f636574bac55ef6722c0ebe6662d319698bc5e2b7ce9aa65f9f5fa156ee",
+    "results/baselines/publications.jsonl.gz": "40794d1e9a15121ccd1c28bb05a07b5191450c711995e0816fb7186999ac9004",
+    "results/baselines/trajectory-scores.jsonl.gz": "f9563b6066af42ca78e001e34ee296e6836f27179b5b1c2d372893101bf6ed3f",
+    "results/baselines/phase-probes.jsonl.gz": "ab8196fc71afd46b610809891cd64532b1021c91574cf0f9d68fbb7d34f3587d",
+    "results/spot-core400/traces.jsonl": "e8d04670ae6c2b7df6b7af933f5c5d8ec38a59854e880053ae63b46ecafb8bef",
+    "results/transfer.csv": "134ad74106c24491cad6aaeae6fabb84846cef70fc57561313463f6bae070c43"
+  }
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="Explore how real-time audio-visual agents publish, retain and repair an answer as a video unfolds. Replay four benchmark episodes and compare results on Core-400.">
+<title>VideoLive · Stateful real-time audio-visual agents</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="app.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<header class="paper-header">
+  <div class="wrap">
+    <nav class="top" aria-label="Project resources">
+      <a href="#main" class="brand"><i aria-hidden="true"></i>VideoLive</a>
+      <div class="resources">
+        <a href="https://openreview.net/forum?id=bLx8SNwU8u">Paper ↗</a>
+        <a href="#dataset" id="dataLink">Data</a>
+        <a id="codeLink" hidden>Code</a>
+        <a id="weightsLink" hidden>Weights</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Cite</a>
+      </div>
+    </nav>
+    <h1><span>VideoLive:</span> Benchmarking Stateful<br class="desktop-break"> Real-Time Audio-Visual Agents</h1>
+    <p class="tagline">The video keeps playing. Can an agent keep its answer up to date?</p>
+  </div>
+</header>
+<section id="replay" class="wrap" aria-labelledby="demoTitle">
+  <h2 id="demoTitle" class="sr">Compare recorded answers on the same video</h2>
+  <div class="switches" id="caseList" role="group" aria-label="Choose a lifecycle"></div>
+  <article class="replay-card">
+    <div class="watch">
+      <video id="player" controls playsinline preload="metadata" aria-label="Perception Test video excerpt" poster="assets/withdrawal.jpg"></video>
+      <div class="watch-heading">
+        <h3 id="caseTitle">Mixing stops</h3>
+        <span id="sourceId"></span>
+        <button id="restart" type="button">↺ Play from start</button>
+      </div>
+    </div>
+    <div class="state">
+      <div class="state-bar">
+        <label for="model" class="sr">Model comparison</label>
+        <select id="model">
+          <option value="pair">MMDuet2 vs. SPOT</option>
+          <option value="other">MiniCPM-o vs. Qwen3.6</option>
+        </select>
+        <output id="clock" aria-label="Video time">0.00 s</output>
+      </div>
+      <div class="reference"><span>Reference activity</span><strong id="reference"></strong></div>
+      <div id="displays"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-heading">
+        <h4>Publication timeline</h4><span>Choose an event to seek</span>
+      </div>
+      <div id="eventList"></div>
+    </div>
+  </article>
+  <p class="guide" id="guide"></p>
+  <details class="context">
+    <summary>Question, scope and replay protocol</summary>
+    <p id="question"></p>
+    <p>These are recorded decisions on media time. ANSWER publishes, WAIT keeps the display and REPAIR replaces the answer. NONE is an explicit answer when no listed activity is underway. The MMDuet2 archive contains publications only. A gap between publications tells us the display stayed the same, without revealing the intervening decisions.</p>
+    <p>Video excerpts from Perception Test. <a href="#credits">Media credits</a> · <a href="#scoring">Scoring</a> · <a href="#spot">SPOT training</a></p>
+  </details>
+</section>
+<section class="section wrap" id="findings">
+  <h2>Recognizing a change and acting on it</h2>
+  <!-- highlights:start -->
+<div class="highlights">
+<div><strong>23.50%</strong>Best lifecycle completion across 29 baselines</div>
+<div><strong>21.11%</strong>Timely repairs after a valid first answer (339/1,606)</div>
+<div><strong>33.68%</strong>Correct displays after recognition (131/389)</div>
+</div>
+<!-- highlights:end -->
+  <p class="hint">The repair rate counts changing trajectories with a valid initial answer. The display rate counts model–video pairs where a separate query recognized the new activity. <a href="#recognition">Explore this gap by model</a>.</p>
+</section>
+<section class="teaser" id="dataset" aria-labelledby="dataTitle">
+<h2 id="dataTitle">Inside Core-400</h2>
+<figure class="wrap">
+  <div class="cohort-figure">
+    <img src="assets/figure3-composition.png" width="1200" height="1152" alt="Four equal sectors represent Retention, Replacement, Withdrawal, and Formation. Each contains 100 videos, with smaller sectors showing counts by content family.">
+    <img src="assets/figure3-durations.png" width="852" height="1152" alt="Median video duration is 6.25 seconds for Perception Test and 48.29 seconds for CaptainCook4D. Retention, Replacement, Withdrawal, and Formation span 15.36, 20.59, 27.28, and 21.37 minutes respectively.">
+  </div>
+  <figcaption><strong>Core-400 composition.</strong> The 400 videos span 84.59 minutes, with 100 videos per lifecycle. The ring shows counts by content family. Each point represents one video on a logarithmic time scale, with a tick at the median for each source. The stacked bars show how the two sources contribute to each lifecycle’s total duration.
+    <span class="family-key"><b>MAN</b> manipulation · <b>DSP</b> display or gestures · <b>CTL</b> access or controls · <b>CK</b> cooking · <b>SO</b> simulated or other</span>
+    <span class="figure-links"><a href="assets/core400-figure3.pdf" download="VideoLive-Core400-composition.pdf">Download figure (PDF)</a> · <a href="data/figure3-videos.csv" download="VideoLive-Core400.csv">Figure data (CSV)</a></span>
+  </figcaption>
+</figure></section>
+<section id="scoring" class="section wrap"><h2>How a lifecycle is scored</h2>
+  <dl class="metric-guide">
+    <div><dt>Lifecycle Completion Score (LCS)</dt><dd>The percentage of clips with a valid first answer and a successful follow-up. In Retention, the display must stay correct for the final two seconds. When the reference changes, the agent has two seconds to publish a correct repair.</dd></div>
+    <div><dt>Valid Answer Time (VAT)</dt><dd>The percentage of supported time during which the display is correct, averaged across clips. A late repair still earns credit for the time the updated answer stays correct.</dd></div>
+  </dl>
+  <div class="timing-example">
+    <h3>What does a half-second delay change?</h3>
+    <p class="hint">Hypothetical trace · <a href="#replay" data-seek="5">Compare with the recorded bottle clip</a></p>
+    <p>Suppose the agent answers “opening” at 0.50&nbsp;s in the bottle clip. Pouring becomes the reference at 2.73&nbsp;s, so the repair deadline falls at 4.73&nbsp;s. Move the slider to choose when the agent publishes “pouring.”</p>
+    <div id="timingControls" hidden>
+      <div class="time-picker"><label for="repairTime">Time of repair</label><output id="repairValue" for="repairTime"></output>
+        <input type="range" id="repairTime" step="500" aria-describedby="repairStep">
+        <div class="range-ends" id="repairStep"><span id="firstRepair"></span><span>0.5 s per step</span><span id="lastRepair"></span></div>
+      </div>
+      <div class="timing-layout">
+        <div class="time-chart" aria-hidden="true">
+          <div class="time-lane"><b>Reference</b><div class="track" id="referenceTrack"></div></div>
+          <div class="time-lane"><b>Display</b><div class="track" id="displayTrack"></div></div>
+          <div class="time-axis"><div class="axis-ticks"><span>0 s</span><span class="deadline-label">4.73 s <span>deadline</span></span><span id="episodeEnd"></span></div></div>
+          <div class="time-key"><span class="key-opening">Opening</span><span class="key-pouring">Pouring</span><span class="key-empty">Unlabeled / empty</span></div>
+        </div>
+        <dl class="score-readout" aria-live="polite" aria-atomic="true">
+          <div><dt>This lifecycle</dt><dd id="timingCompletion"></dd></div>
+          <div><dt>Valid Answer Time</dt><dd id="timingVat"></dd><dd class="score-detail" id="timingDuration"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <noscript><p>A repair at 4.50 s completes this lifecycle. Moving it to 5.00 s misses the deadline and shortens the time spent displaying the correct answer.</p></noscript>
+  </div>
+  <aside class="boundary-note"><h3>Can people recognize the activity at the boundary?</h3>
+    <p>Eight participants watched silent video prefixes from 120 Core-400 videos and chose the current activity from the options in the question. At the first decision point on or after the annotated onset, they selected the reference answer in <b>176 of 192 judgments (91.7%)</b>.</p>
+  </aside>
+</section>
+<section id="results" class="section results"><div class="wrap"><h2>Main results</h2>
+<p>Compare 29 baseline configurations, MMDuet2 + SPOT and a human reference on Core-400. Select a column to sort.</p>
+<div class="toolbar"><div class="select-group"><label for="interfaceFilter">Interface</label><select id="interfaceFilter"><option value="">All interfaces</option><option>Incremental</option><option>Causal-prefix</option><option>Human reference</option></select></div><div class="select-group searchbox"><label for="search">Find a system</label><input id="search" type="search" placeholder="Model name"></div><a class="button download" href="data/results.csv" download>Download CSV ↓</a></div>
+<button id="allColumns" type="button" aria-expanded="false" aria-controls="scores">Show all metrics</button>
+<div class="table-shell" tabindex="0" aria-label="Benchmark scores, horizontally scrollable"><table id="scores"><caption class="sr">Core-400 results. Select a column header to sort.</caption><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+<p class="hint" id="rowCount" aria-live="polite"></p><p class="table-note"><b>LCS</b> measures lifecycle completion. <b>VAT</b> measures valid answer time. Overall averages LCS, VAT, Understanding and Temporal decision. Scores use the media clock.</p>
+<p class="table-note" id="coverageNote">† Both Omni-Flash Realtime models cover 399/400 videos. They share one missing CaptainCook4D Withdrawal example. <a href="data/coverage.csv" download="VideoLive-coverage.csv">Coverage (CSV)</a></p>
+</div></section>
+<section id="recognition" class="section analysis"><div class="wrap">
+  <h2>What reaches the display after recognition?</h2>
+  <p>After a change, an independent query asks the model to identify the current activity from the stream so far. When the query succeeds, we check what the ongoing session displays at the two-second repair deadline. Each case pairs one model with one video.</p>
+  <figure class="recognition-figure">
+    <div class="recognition-heading"><div><label for="recognitionSystem">Incremental interface</label><select id="recognitionSystem" disabled>
+<!-- recognition-options:start -->
+      <option data-correct="131" data-incorrect="104" data-unpublished="154">All 16 interfaces</option>
+      <option data-correct="11" data-incorrect="10" data-unpublished="0">MiniCPM-o</option>
+      <option data-correct="0" data-incorrect="1" data-unpublished="31">OmniLive</option>
+      <option data-correct="1" data-incorrect="11" data-unpublished="0">JoyAI-VL-Interaction</option>
+      <option data-correct="20" data-incorrect="7" data-unpublished="13">Aero Realtime</option>
+      <option data-correct="18" data-incorrect="8" data-unpublished="0">StreamOPD-4B</option>
+      <option data-correct="4" data-incorrect="0" data-unpublished="3">ThinkStream-3B</option>
+      <option data-correct="9" data-incorrect="9" data-unpublished="1">VST-7B</option>
+      <option data-correct="0" data-incorrect="0" data-unpublished="0">StreamingVLM</option>
+      <option data-correct="0" data-incorrect="0" data-unpublished="6">InfiniteVL</option>
+      <option data-correct="0" data-incorrect="0" data-unpublished="0">StreamForest</option>
+      <option data-correct="0" data-incorrect="0" data-unpublished="77">Mage-VL (streaming)</option>
+      <option data-correct="36" data-incorrect="20" data-unpublished="0">LiveStarPro</option>
+      <option data-correct="2" data-incorrect="3" data-unpublished="1">MOSS-VL-Realtime</option>
+      <option data-correct="11" data-incorrect="6" data-unpublished="1">Qwen3.5-Omni-Flash-Realtime</option>
+      <option data-correct="15" data-incorrect="11" data-unpublished="0">Qwen3.8-Omni-Flash-Realtime</option>
+      <option data-correct="4" data-incorrect="18" data-unpublished="21">MMDuet2</option>
+<!-- recognition-options:end -->
+    </select></div>
+      <p id="recognitionCount"></p></div>
+    <div id="recognitionReadout" aria-live="polite" aria-atomic="true" hidden>
+      <div id="recognitionBar" class="outcome-bar" aria-hidden="true"><i class="correct"></i><i class="incorrect"></i><i class="unpublished"></i></div>
+      <dl class="outcome-key" id="recognitionKey">
+        <div class="correct"><dt>Correct</dt><dd></dd></div>
+        <div class="incorrect"><dt>Incorrect</dt><dd></dd></div>
+        <div class="unpublished"><dt>Unpublished</dt><dd></dd></div>
+      </dl>
+      <p id="recognitionEmpty" hidden></p>
+    </div>
+    <figcaption>“Unpublished” means the display was still empty at the deadline. <a href="data/public-answer-status.csv" download="VideoLive-public-answer-status.csv">Download counts (CSV)</a></figcaption>
+  </figure>
+  <!-- recognized-summary:start -->
+<p>Of the 389 recognized cases, 235 had an answer on screen at the deadline. In 104 of those 235 (44.26%), the displayed answer was incorrect.</p>
+<!-- recognized-summary:end -->
+</div></section>
+<section id="spot" class="section wrap method">
+  <h2>SPOT post-training</h2>
+  <p><b>State-Paired Online Tuning (SPOT)</b> teaches a model to act on the answer already on screen. Each training pair shares the question, video prefix and conversation history. We keep the teacher’s display in one example and substitute a different display in the other, then supervise the appropriate reply for each.</p>
+  <figure class="spot-pair">
+    <div class="spot-image"><img src="assets/opening-pouring-5000.jpg" alt="A person tips a bottle and pours liquid into a bowl." width="720" height="406" loading="lazy"><a href="#replay" data-seek="5">View the replay at 5.0 s</a></div>
+    <div class="pair-body"><h3>One prefix, two training targets</h3><p>In this illustration from the Replacement clip, the person is pouring.</p>
+      <dl class="target-list"><div><dt>Display reads “pouring”</dt><dd><b>WAIT</b> · Keep the current answer.</dd></div>
+      <div><dt>Display reads “opening”</dt><dd><b>REPAIR</b> · Publish “pouring.”</dd></div></dl>
+    </div>
+  </figure>
+  <!-- spot-summary:start -->
+<div class="spot-core"><div><h3>MMDuet2 on Core-400</h3>
+<p>SPOT trains on 2,276 trajectories from 1,100 source videos. Compare the same base model before and after training.</p></div>
+<table class="spot-table"><caption class="sr">Core-400 results</caption><thead><tr><th scope="col">System</th><th scope="col">LCS</th><th scope="col">VAT</th><th scope="col">Overall</th></tr></thead>
+<tbody>
+<tr><th scope="row">MMDuet2</th><td>3.25</td><td>8.95</td><td>15.44</td></tr>
+<tr><th scope="row">MMDuet2 + SPOT</th><td>8.50</td><td>22.60</td><td>25.72</td></tr>
+</tbody></table></div>
+<!-- spot-summary:end -->
+  <h3>Transfer to other streaming benchmarks</h3>
+  <!-- transfer-summary:start -->
+<p>Compared with ordinary SFT, SPOT lowers early responses on StreamingBench from 40.76% to 26.80% and raises RIVER content coverage from 40.75% to 64.79%.</p>
+<!-- transfer-summary:end -->
+  <table class="transfer-table"><caption class="sr">MMDuet2, ordinary SFT and SPOT on three held-out streaming benchmarks</caption>
+    <thead><tr><th scope="col">Benchmark and metric</th><th scope="col">MMDuet2</th><th scope="col">+ ordinary SFT</th><th scope="col">+ SPOT</th></tr></thead>
+<!-- transfer-rows:start -->
+    <tbody><tr><th colspan="4" scope="rowgroup">StreamingBench Proactive</th></tr>
+      <tr><th scope="row">Timing F1</th><td>35.97</td><td>42.56</td><td>43.50</td></tr>
+      <tr><th scope="row">Precision</th><td>38.71</td><td>50.27</td><td>53.18</td></tr>
+      <tr><th scope="row">Early responses (%) ↓</th><td>50.80</td><td>40.76</td><td>26.80</td></tr>
+    </tbody>
+    <tbody><tr><th colspan="4" scope="rowgroup">RIVER</th></tr>
+      <tr><th scope="row">Content coverage (%)</th><td>37.57</td><td>40.75</td><td>64.79</td></tr>
+    </tbody>
+    <tbody><tr><th colspan="4" scope="rowgroup">OVO-Bench</th></tr>
+      <tr><th scope="row">CRR No-F1</th><td>48.28</td><td>47.57</td><td>53.06</td></tr>
+      <tr><th scope="row">SSR No-F1</th><td>47.50</td><td>46.23</td><td>50.16</td></tr>
+    </tbody>
+<!-- transfer-rows:end -->
+  </table><p class="table-note">A lower early-response rate is better. No-F1 is the F1 score for “No” responses on OVO-Bench. <a href="data/transfer.csv" download="VideoLive-transfer.csv">Download scores (CSV)</a></p>
+</section>
+<section id="citation" class="section wrap">
+  <h2>Citation</h2>
+  <p><a href="https://openreview.net/forum?id=bLx8SNwU8u">VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents</a>. See OpenReview for the current author list and citation. For the released SPOT adapter, include version <code>v0.1.0</code>.</p>
+</section>
+<footer id="credits"><div class="wrap footer"><div><b>VideoLive</b><p><a href="https://openreview.net/forum?id=bLx8SNwU8u">Paper on OpenReview ↗</a> &nbsp; <a href="data/provenance.json">Data provenance</a></p></div><p>Video excerpts and stills from <a href="https://github.com/google-deepmind/perception_test">Perception Test</a>, Pătrăucean et al. © 2022 DeepMind Technologies Limited. Adapted by trimming, resizing and transcoding under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></footer></main><noscript>Enable JavaScript to play the synchronized trace and sort the results. The <a href="data/results.csv">complete results CSV</a> is available directly.</noscript></body></html>

@@ -4,7 +4,7 @@
 
 A video keeps playing after an agent answers. VideoLive measures whether the agent can publish an answer when the evidence supports it, keep it visible while it remains valid, and update it when the scene changes. Agents choose **ANSWER**, **WAIT**, or **REPAIR** on the stream.
 
-[Paper](https://openreview.net/forum?id=bLx8SNwU8u) · [Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md) · [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0)
+[Paper](https://openreview.net/forum?id=bLx8SNwU8u) · [Project page and offline demo](website/README.md) · [Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md) · [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0)
 
 ![An agent watches someone pour water and then stir a drink. It publishes the first activity and updates the displayed answer when it recognizes the second.](assets/answer-lifecycle.png)
 

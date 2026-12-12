@@ -12,3 +12,23 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+  project-page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild from archived results
+        run: |
+          python website/tools/build_data.py
+          git diff --exit-code -- website
+          python website/tools/export.py --offline "$RUNNER_TEMP/preview.html"
+      - name: Exercise video playback, scoring and table controls
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node website/tools/check_site.cjs "$RUNNER_TEMP/preview.html"
