@@ -58,4 +58,4 @@ class ReleaseDataTests(unittest.TestCase):
         ]
         for system in ("MMDuet2", "MMDuet2 + SPOT"):
             row = table[system]
-            self.assertIn([system, row["lcs"], row["vat"], row["decision"], row["overall"]], displayed)
+            self.assertIn([system, row["lcs"], row["vat"], row["understanding"], row["decision"], row["overall"]], displayed)

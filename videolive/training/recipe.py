@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from videolive.models.media import INTERVAL_MS
+
 DEFAULT_SCHEDULE = Path(__file__).with_name("spot_schedule.json.gz")
 NO_REPLY = "NO REPLY"
 
@@ -36,15 +38,17 @@ def _rank(seed, value):
 def paired_instances(row, vocabulary):
     """Construct the teacher and alternative displays at each selected training time."""
     duration = row["duration_ms"]
-    anchors = {0, 1000, ((row["evaluation_boundary_ms"] - 1) // 500) * 500,
-               ((duration - 1) // 500) * 500}
+    def last_tick_before(end):
+        return (end - 1) // INTERVAL_MS * INTERVAL_MS
+
+    anchors = {0, 1000, last_tick_before(row["evaluation_boundary_ms"]), last_tick_before(duration)}
     repair = row.get("repair_valid_from_ms")
     if repair is not None:
-        anchors.add(((repair + 499) // 500) * 500)
+        anchors.add(last_tick_before(repair + INTERVAL_MS))
     ranked_scope = sorted(vocabulary, key=lambda value: _rank("videolive_answer_state_20260914_v1", value))
     teacher = None
     pairs = {}
-    for t in range(0, duration, 500):
+    for t in range(0, duration, INTERVAL_MS):
         reference = reference_at(row, t)
         reply = target_reply(reference, teacher)
         if t in anchors:
@@ -85,7 +89,7 @@ def verify_schedule(rows, schedule):
         if not instances or len(instances) % 2:
             raise ValueError("A SPOT anchor must have two instances")
         for first, second in zip(instances[::2], instances[1::2]):
-            if first[0] != second[0] or first[0] % 500 or first[1] == second[1]:
+            if first[0] != second[0] or first[0] % INTERVAL_MS or first[1] == second[1]:
                 raise ValueError("Expected distinct displays at the same decision time")
             for t, display, target in (first, second):
                 if target_reply(reference_at(row, t), display) != target:

@@ -11,6 +11,9 @@ class Session:
     def __init__(self):
         self.calls = []
 
+    def clear_frames(self):
+        pass
+
     def reset(self, prompt):
         self.prompt = prompt
         self.turns = []
@@ -70,11 +73,32 @@ class MMDuet2Test(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(FileNotFoundError):
                 frame_paths(self.row, tmp)
+            # An old path-only cache must never silently satisfy another input.
             directory = Path(tmp) / "demo/frames"
             directory.mkdir(parents=True)
             for t in self.frames:
                 (directory / f"frame_{t:08d}.jpg").touch()
-            self.assertEqual(list(frame_paths(self.row, tmp)), list(self.frames))
+            with self.assertRaises(FileNotFoundError):
+                frame_paths(self.row, tmp)
+
+    def test_rgb_cache_is_bounded_and_returns_isolated_images(self):
+        from unittest.mock import patch
+        from videolive.models.media import FrameCache
+
+        class Image:
+            width = height = 10
+
+            def copy(self):
+                return Image()
+
+        cache = FrameCache(limit_bytes=400)
+        with patch("videolive.models.media.read_rgb", side_effect=lambda path: Image()) as read:
+            self.assertIsNot(cache.get("a"), cache.get("a"))
+            cache.get("b")
+            cache.get("a")
+            cache.clear()
+            cache.get("a")
+            self.assertEqual(read.call_count, 4)
 
     def test_command_resume_and_judge_schema(self):
         import json
@@ -93,7 +117,15 @@ class MMDuet2Test(unittest.TestCase):
             manifest = folder / "manifest.jsonl"
             manifest.write_text("".join(json.dumps(row) + "\n" for row in records))
             dest = folder / "run"
-            arguments = ["--manifest", str(manifest), "--weights", "model", "--upstream", "src",
+            (folder / "base").mkdir()
+            (folder / "base/config.json").write_text("{}")
+            (folder / "src").mkdir()
+            (folder / "src/inference.py").write_text("# native")
+            (folder / "adapter").mkdir()
+            adapter = folder / "adapter/adapter_model.safetensors"
+            adapter.write_bytes(b"first")
+            arguments = ["--manifest", str(manifest), "--weights", str(folder / "base"),
+                         "--upstream", str(folder / "src"), "--adapter", str(folder / "adapter"),
                          "--cache", str(folder / "cache"), "--output", str(dest)]
             def frames(row, *_):
                 return {t: f"f{t//500}" for t in range(0, row["duration_ms"]+1, 500)}
@@ -108,9 +140,19 @@ class MMDuet2Test(unittest.TestCase):
                 with patch("videolive.models.run.frame_paths", side_effect=interrupted), self.assertRaises(OSError):
                     main(arguments)
                 self.assertTrue((dest / "episodes/0000/natural.jsonl").is_file())
+                adapter.write_bytes(b"other")
+                with self.assertRaises(SystemExit):
+                    main(arguments + ["--resume"])
+                adapter.write_bytes(b"first")
                 with patch("videolive.models.run.frame_paths", side_effect=frames) as collect:
                     main(arguments + ["--resume"])
                     self.assertEqual(collect.call_count, 1)
+                    prior = (dest / "natural.jsonl").read_bytes()
+                    (dest / "episodes/0000/natural.jsonl").write_bytes(b"torn")
+                    main(arguments + ["--resume"])
+                    self.assertEqual(collect.call_count, 2)
+                    self.assertEqual(collect.call_args.args[0], records[0])
+                    self.assertEqual((dest / "natural.jsonl").read_bytes(), prior)
             traces = [json.loads(line) for line in (dest / "natural.jsonl").read_text().splitlines()]
             probes = [json.loads(line) for line in (dest / "probe.jsonl").read_text().splitlines()]
             self.assertEqual(len(probes), 8)

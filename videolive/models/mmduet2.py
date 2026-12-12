@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
+from .media import FrameCache, INTERVAL_MS
+
 NATIVE_SYSTEM_PROMPT = (
     "You are a helpful assistant. Your task is to answer questions based on "
     "continuously incoming video frames. Your responses should include "
@@ -27,6 +29,12 @@ def native_prompt(time_ms, public, question):
         parts.append(f'Current public answer: "{public}".')
     parts.append(f"Current stream time: {time_ms} ms.")
     return " ".join(parts)
+
+
+def user_message(images, time_ms, public, question):
+    content = [dict(type="image", image=image) for image in images]
+    content.append(dict(type="text", text=native_prompt(time_ms, public, question)))
+    return dict(role="user", content=content)
 
 
 def native_action(reply, public):
@@ -54,17 +62,23 @@ def load_base(weights, upstream, device):
     return model, processor
 
 
-def load_client(weights, upstream, adapter, device):
+def configure_attention(model, *, training):
+    """All native models use the same vision kernel. Only inference may trim logits."""
     from .prefill import install
     from .vision_attention import install_grouped_vision_attention
 
+    install_grouped_vision_attention(model)
+    if not training:
+        install(model)
+
+
+def load_client(weights, upstream, adapter, device):
     model, processor = load_base(weights, upstream, device)
-    install(model)
     if adapter:
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, str(adapter)).get_base_model().eval()
-    install_grouped_vision_attention(model)
+    configure_attention(model, training=False)
     source = Path(upstream) / "inference.py"
     spec = util.spec_from_file_location("videolive_native_mmduet", source)
     module = util.module_from_spec(spec)
@@ -78,22 +92,19 @@ def load_client(weights, upstream, adapter, device):
 class NativeSession:
     def __init__(self, client):
         self.client = client
+        self.frames = FrameCache()
+
+    def clear_frames(self):
+        self.frames.clear()
 
     def reset(self, system_prompt):
         self.client.system_prompt = system_prompt
         self.client.reset()
-        self.client.set_fps(frame_interval=0.5)
+        self.client.set_fps(frame_interval=INTERVAL_MS / 1000)
         self.first = True
 
     def turn(self, frame_paths, time_ms, public, question):
-        from PIL import Image
-
-        content = []
-        for path in frame_paths:
-            with Image.open(path) as image:
-                content.append({"type": "image", "image": image.convert("RGB")})
-        content.append({"type": "text", "text": native_prompt(time_ms, public, question)})
-        query = {"role": "user", "content": content}
+        query = user_message((self.frames.get(p) for p in frame_paths), time_ms, public, question)
         if self.first:
             self.client.input_query_stream([query])
             self.first = False

@@ -47,6 +47,19 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unmatched"):
             self.score()
 
+    def test_probe_answer_matches_display_in_both_input_formats(self):
+        original = self.probes[-1]
+        for fields in [dict(model_action="REPAIR", model_answer="pouring", public_belief_after="stirring"),
+                       dict(model_action="REPAIR", public_belief_after=None),
+                       dict(model_action="WAIT", public_belief_after="stirring"),
+                       dict(model_action="WAIT", model_answer="stirring"), dict(model_action="INVALID")]:
+            self.probes[-1] = dict(original, **fields)
+            with self.subTest(fields=fields):
+                with self.assertRaises(ValueError):
+                    bind_tasks(self.gold, self.events, self.probes)
+                with self.assertRaises(ValueError):
+                    evaluate(self.gold, self.events, self.judgments, self.probes)
+
     def test_probe_binding_and_coverage(self):
         self.probes[2]["phase"] = self.probes[1]["phase"]
         with self.assertRaisesRegex(ValueError, "four phases"):

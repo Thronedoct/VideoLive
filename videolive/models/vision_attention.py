@@ -32,7 +32,7 @@ def grouped_attention(q, k, v, cu_seqlens):
 
 
 def install_grouped_vision_attention(model):
-    """Install equivalent attention-group execution on a training model instance."""
+    """Install the shared vision kernel on one native model instance."""
     import importlib
     base = model.get_base_model() if hasattr(model, "get_base_model") else model
     native = importlib.import_module(type(base.visual.blocks[0].attn).__module__)

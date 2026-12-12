@@ -6,6 +6,8 @@ from dataclasses import dataclass
 import math
 from typing import Any
 
+from .media import INTERVAL_MS
+
 
 @dataclass(frozen=True)
 class ProbeTimepoint:
@@ -24,7 +26,7 @@ def _ceil_grid(value: int, interval_ms: int) -> int:
 
 
 def compute_probe_timepoints(
-    trajectory: dict[str, Any], *, decision_interval_ms: int = 500
+    trajectory: dict[str, Any], *, decision_interval_ms: int = INTERVAL_MS
 ) -> list[ProbeTimepoint]:
     """Return four phases, marking an impossible pre-evidence phase as N/A."""
 

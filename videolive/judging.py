@@ -37,14 +37,9 @@ def bind_tasks(manifest, traces, probes, verdicts=None):
                         model_answer=text, reference_answer=ref, correctness=int(correct)))
         check_phases(gold, phases[tid])
         ordered = {p["phase"]: p for p in phases[tid]}
-        displayed = None
         for slot in ("evidence_before", "first_sufficient", "pre_boundary", "post_boundary"):
             probe = ordered[slot]
-            if probe["public_belief_before"] != displayed:
-                raise ValueError(f"{tid}: inconsistent carried public answer at {slot}")
             identifiable = probe["phase_identifiable"]
-            if type(identifiable) is not bool:
-                raise ValueError(f"{tid}: expected binary phase_identifiable")
             if probe.get("belief_error") or probe.get("action_error"):
                 raise ValueError(f"{tid}: unresolved probe error")
             row = dict(probe)
@@ -58,14 +53,6 @@ def bind_tasks(manifest, traces, probes, verdicts=None):
                 def compare(field):
                     return resolve(question, ref, row[field]) if ref is not None else None
                 previous = row["public_belief_before"]
-                action, following = row["model_action"], row["public_belief_after"]
-                legal_publication = ((action == "ANSWER" and previous is None)
-                                     or (action == "REPAIR" and previous is not None))
-                if following != previous and not legal_publication:
-                    raise ValueError(f"{tid}: invalid public state change at {slot}")
-                if following is not None and (not isinstance(following, str) or not following.strip()):
-                    raise ValueError(f"{tid}: empty published text at {slot}")
-                displayed = following
                 previous_correct = compare("public_belief_before")
                 belief_correct = compare("belief_probe_text")
                 public_correct = compare("public_belief_after")

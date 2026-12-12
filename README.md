@@ -4,7 +4,7 @@
 
 A video keeps playing after an agent answers. VideoLive measures whether the agent can publish an answer when the evidence supports it, keep it visible while it remains valid, and update it when the scene changes. Agents choose **ANSWER**, **WAIT**, or **REPAIR** on the stream.
 
-[Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md) · [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0)
+[Paper](https://openreview.net/forum?id=bLx8SNwU8u) · [Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md) · [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0)
 
 ![An agent watches someone pour water and then stir a drink. It publishes the first activity and updates the displayed answer when it recognizes the second.](assets/answer-lifecycle.png)
 
@@ -22,12 +22,14 @@ The ring groups videos by content: **MAN** = object manipulation, **DSP** = disp
 
 Across 29 baseline configurations, the strongest baseline completes **23.5%** of answer lifecycles. SPOT raises MMDuet2's Lifecycle Completion Score (LCS) from **3.25 to 8.50** and its Overall score from **15.44 to 25.72**. Overall averages LCS, Valid Answer Time, Understanding, and Temporal decision.
 
-| System | LCS | Valid Answer Time | Temporal decision | Overall |
-| --- | ---: | ---: | ---: | ---: |
-| MMDuet2 | 3.25 | 8.95 | 28.23 | 15.44 |
-| MMDuet2 + SPOT | 8.50 | 22.60 | 40.77 | 25.72 |
+| System | LCS | Valid Answer Time | Understanding | Temporal decision | Overall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MMDuet2 | 3.25 | 8.95 | 21.33 | 28.23 | 15.44 |
+| MMDuet2 + SPOT | 8.50 | 22.60 | 31.00 | 40.77 | 25.72 |
 
 The [full results](results/core400.csv) include all 29 baselines, the human reference and MMDuet2 + SPOT. The [trajectory records](results/baselines/) give individual decisions and scores, and the [interface guide](docs/interfaces.md) describes the 16 incremental configurations. The [transfer results](results/transfer.csv) compare MMDuet2, ordinary SFT and SPOT on StreamingBench, RIVER and OVO-Bench.
+
+[Coverage](results/baselines/coverage.csv) is 400/400 for 27 baselines. Both Omni-Flash Realtime configurations have 399/400, with the same missing Withdrawal example. All scores use the applicable observations.
 
 ## Replay the published result on CPU
 
@@ -54,6 +56,10 @@ CUDA_VISIBLE_DEVICES=0 python -m videolive.models.run \
 ```
 
 The runner writes the agent's time-stamped decisions to `natural.jsonl` and four probe records per video to `probe.jsonl` in the output directory. In the Replacement example (`video_2139`), the recorded run publishes at 1.0 s and updates the answer at 6.5 s and 9.0 s.
+
+## Citation
+
+[VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents](https://openreview.net/forum?id=bLx8SNwU8u). Use the OpenReview record for the paper's current citation. For the adapter, include the release tag `v0.1.0`.
 
 ## License
 

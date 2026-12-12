@@ -1,12 +1,16 @@
 """Causal turn-local gradients with a persistent, detached teacher KV history."""
 
+from copy import copy
 from dataclasses import dataclass
+import hashlib
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import torch
 from transformers.cache_utils import DynamicCache
 
-from videolive.models.mmduet2 import native_prompt, NATIVE_SYSTEM_PROMPT
+from videolive.models.media import INTERVAL_MS, read_rgb
+from videolive.models.mmduet2 import user_message, NATIVE_SYSTEM_PROMPT
 
 
 class ReadOnlyPrefixCache(DynamicCache):
@@ -37,33 +41,80 @@ class StreamState:
         return cls(DynamicCache())
 
 
-def turn_batch(processor, row, frames, time_ms, public_answer, reply, *, first=False):
-    """Serialize one 500-ms user/assistant turn with current media only."""
-    from PIL import Image
-    from qwen_vl_utils import process_vision_info
+class TurnImage:
+    """One frame shared by the teacher, alternate display and both token boundaries."""
 
-    if time_ms < 0 or time_ms >= row["duration_ms"] or time_ms % 500:
+    def __init__(self, processor, frame):
+        from qwen_vl_utils import process_vision_info
+
+        self.image = read_rgb(frame)
+        self.images, _ = process_vision_info([dict(role="user", content=[dict(type="image", image=self.image)])])
+        # Keep the native processor in charge of chat formatting and token expansion.
+        self.processor = processor
+        self.native = processor.image_processor
+        self.merge_size = self.native.merge_size
+        self.pixels = None
+        self.features = None
+        self.grid = None
+
+    def __call__(self, images, videos=None, **kwargs):
+        if images is not self.images or videos is not None:
+            raise ValueError("turn processor cannot be shared across images")
+        if self.pixels is None:
+            self.pixels = self.native(images=images, videos=None, **kwargs)
+        return self.pixels
+
+    def encode(self, base, batch, device, feature_cache):
+        if self.features is None:
+            self.grid = batch["image_grid_thw"].to(device)
+            pixels = batch["pixel_values"]
+            if feature_cache is None:
+                self.features = base.visual(pixels.to(device, base.visual.dtype), grid_thw=self.grid)
+            else:
+                self.features = frozen_features(base, pixels, self.grid, feature_cache)
+        return self.grid, self.features
+
+
+def frozen_features(base, pixels, grid, directory):
+    """Optional disk cache, already namespaced by model, processor and runtime."""
+    from safetensors.torch import load_file, save_file
+
+    digest = hashlib.sha256(str((pixels.dtype, pixels.shape, grid.tolist())).encode())
+    digest.update(memoryview(pixels.contiguous().view(torch.uint8).numpy()))
+    key = digest.hexdigest()
+    path = directory / key[:2] / (key + ".safetensors")
+    if path.exists():
+        return load_file(path, device=str(grid.device))["features"]
+    features = base.visual(pixels.to(grid.device, base.visual.dtype), grid_thw=grid)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        temp = Path(tmp.name)
+    try:
+        save_file({"features": features.detach().contiguous().cpu()}, str(temp))
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+    return features
+
+
+def turn_batch(image, row, time_ms, public_answer, reply):
+    """Serialize the current 500-ms turn without inheriting the other branch's text."""
+    if time_ms < 0 or time_ms >= row["duration_ms"] or time_ms % INTERVAL_MS:
         raise ValueError("training decisions must lie on the in-episode 500-ms grid")
-    content = []
-    for frame in frames:
-        if not time_ms - 500 < frame["media_time_ms"] <= time_ms:
-            raise ValueError("turn media must belong to the current causal chunk")
-        with Image.open(Path(frame["path"])) as image:
-            content.append(dict(type="image", image=image.convert("RGB").copy()))
-    content.append(dict(type="text", text=native_prompt(time_ms, public_answer, row["question"])))
+    processor = copy(image.processor)
+    processor.image_processor = image
     system = dict(role="system", content=NATIVE_SYSTEM_PROMPT)
-    messages = [system, dict(role="user", content=content)]
+    messages = [system, user_message([image.image], time_ms, public_answer, row["question"])]
     prefix = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     complete = processor.apply_chat_template(messages + [dict(role="assistant", content=reply)],
                                              tokenize=False, add_generation_prompt=False)
-    if not first:
+    if time_ms:
         system_text = processor.apply_chat_template([system], tokenize=False, add_generation_prompt=False)
         if not prefix.startswith(system_text) or not complete.startswith(system_text):
             raise ValueError("system template is not a removable prefix")
         prefix, complete = prefix[len(system_text):], complete[len(system_text):]
-    images, videos = process_vision_info(messages)
-    batch = processor(text=[complete], images=images, videos=videos, return_tensors="pt")
-    prompt = processor(text=[prefix], images=images, videos=videos, return_tensors="pt")
+    batch = processor(text=[complete], images=image.images, return_tensors="pt")
+    prompt = processor(text=[prefix], images=image.images, return_tensors="pt")
     boundary = prompt.input_ids.shape[1]
     if not torch.equal(batch.input_ids[:, :boundary], prompt.input_ids):
         raise ValueError("current-turn supervision boundary mismatch")
@@ -75,25 +126,14 @@ def turn_batch(processor, row, frames, time_ms, public_answer, reply, *, first=F
     return batch
 
 
-def prepare_turn(base, cpu_batch, state, *, visual_cache=None, visual_key=None):
-    """Use native visual features and multimodal positions for the next turn."""
+def prepare_turn(base, cpu_batch, state, image, feature_cache=None):
+    """Only the first branch transfers pixels and runs the frozen visual tower."""
     device = next(base.parameters()).device
-    batch = {k: v.to(device) for k, v in cpu_batch.items()}
+    batch = {k: cpu_batch[k].to(device) for k in ("input_ids", "attention_mask", "labels")}
     with torch.no_grad():
         embeddings = base.model.embed_tokens(batch["input_ids"])
-        if "pixel_values" in batch:
-            cached = visual_cache.get(visual_key) if visual_cache is not None else None
-            if cached is not None:
-                cached_pixels, cached_grid, features = cached
-                if (not torch.equal(cached_pixels, cpu_batch["pixel_values"])
-                        or not torch.equal(cached_grid, cpu_batch["image_grid_thw"])):
-                    raise ValueError("visual cache key maps to different media tensors")
-            else:
-                features = base.visual(batch["pixel_values"].to(base.visual.dtype),
-                                       grid_thw=batch["image_grid_thw"])
-                if visual_cache is not None:
-                    visual_cache[visual_key] = (cpu_batch["pixel_values"],
-                                                cpu_batch["image_grid_thw"], features)
+        if "pixel_values" in cpu_batch:
+            batch["image_grid_thw"], features = image.encode(base, cpu_batch, device, feature_cache)
             mask = batch["input_ids"] == base.config.image_token_id
             if int(mask.sum()) != features.shape[0]:
                 raise ValueError("visual feature count mismatch")
@@ -126,7 +166,7 @@ def turn_loss(base, prepared, state):
 def commit_turn(base, prepared, state, *, time_ms, reply):
     """Append one canonical teacher turn after its gradient branches finish."""
     inputs, _, next_position = prepared
-    expected_time = 0 if state.last_time_ms < 0 else state.last_time_ms + 500
+    expected_time = 0 if state.last_time_ms < 0 else state.last_time_ms + INTERVAL_MS
     if time_ms != expected_time or inputs["cache_position"][0].item() != state.cache.get_seq_length():
         raise ValueError("non-contiguous teacher history")
     old_training = base.model.training

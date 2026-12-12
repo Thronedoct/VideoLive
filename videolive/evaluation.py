@@ -149,6 +149,7 @@ def check_phases(gold, rows):
     if len(rows) != 4 or {row["phase"] for row in rows} != PHASES:
         raise ValueError("exactly one row for each of the four phases is required")
     by_phase = {row["phase"]: row for row in rows}
+    displayed = None
     for point in compute_probe_timepoints(gold):
         row = by_phase[point.phase]
         reference = reference_at_phase(gold, point.phase)
@@ -157,6 +158,26 @@ def check_phases(gold, rows):
                 or row["current_reference"] != reference
                 or row["belief_applicable"] is not (point.identifiable and reference is not None)):
             raise ValueError(f"incorrect query time, applicability or reference at {point.phase}")
+        if row["public_belief_before"] != displayed:
+            raise ValueError(f"inconsistent carried public answer at {point.phase}")
+        if not point.identifiable:
+            if row.get("model_action") is not None or row.get("model_answer") not in (None, "") or (
+                    row.get("public_belief_after", displayed) != displayed):
+                raise ValueError("unidentifiable phase cannot update the display")
+            continue
+        action, following = row["model_action"], row["public_belief_after"]
+        if action == "WAIT":
+            if following != displayed or row.get("model_answer") not in (None, ""):
+                raise ValueError("WAIT must leave the display unchanged and carry no answer")
+        elif action == ("ANSWER" if displayed is None else "REPAIR"):
+            if not isinstance(following, str) or not following.strip():
+                raise ValueError("empty published text")
+            # Release probes predate the separate model_answer field.
+            if row.get("model_answer", following) != following:
+                raise ValueError("model_answer differs from the resulting public answer")
+        else:
+            raise ValueError(f"illegal phase action {action!r} at {point.phase}")
+        displayed = following
 
 
 def phase_scores(rows):

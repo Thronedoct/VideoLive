@@ -36,4 +36,8 @@ Training uses LoRA on the decoder's query, key, value and output projections (ra
 
 To run one optimizer update first, add `--stop-after 1` and choose a separate output directory. The trainer saves an adapter and optimizer state every 128 updates and at the requested stopping point. Resume from one of its complete checkpoint directories with `--resume outputs/spot/update-0128`, using the same model, manifest and frames, and a new destination such as `--output outputs/spot-continued`.
 
+Each pair shares the decoded frame, image processor output, position grid and frozen vision features. Each branch still verifies its own prompt boundary and target. Add `--feature-cache /tmp/spot-vision` to reuse frozen visual features across epochs. Use a fast local volume with room for one feature tensor per distinct frame. The default keeps features only during the current turn. The disk cache is keyed by the run inputs, runtime, pixel tensor and grid.
+
+Training checkpoints bind the optimizer to the adapter file digests and the same model and media identity as inference. Start a fresh run for legacy path-only checkpoints. Released adapters can still be loaded directly for inference.
+
 The final adapter is under `update-4190/adapter`. Pass it to the [MMDuet2 runner](models.md). The paper reports **8.50 Lifecycle Completion Score** and **25.72 Overall** on Core-400. The [released event traces and semantic judgments](../results/spot-core400/) support direct replay of those measurements. The companion weight package, `VideoLive-SPOT-adapter.zip`, contains the trained LoRA adapter. The [four-video example](../README.md#run-spot-on-four-videos) uses it with the MMDuet2 base weights.

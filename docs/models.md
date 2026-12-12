@@ -33,7 +33,20 @@ CUDA_VISIBLE_DEVICES=0 python -m videolive.models.run \
   --cache outputs/core-frames --output outputs/mmduet2-one
 ```
 
-For all 400 trajectories, pass `--manifest configs/core400.jsonl`. For the supplied SPOT weights, unpack `VideoLive-SPOT-adapter.zip` under `checkpoints/` and add `--adapter checkpoints/SPOT`. For a locally trained adapter, pass `--adapter outputs/spot/update-4190/adapter`. Completed episodes are saved individually. To continue an interrupted run, repeat its command with `--resume` using the same model and media. Frame caches are shared by base and adapted runs. The cache uses episode-relative timestamps and can also be populated from existing 2 FPS JPEGs at `<cache>/<trajectory_id>/frames/frame_<time_ms:08d>.jpg`. Use a cache made from the same manifest and source media.
+For all 400 trajectories, pass `--manifest configs/core400.jsonl`. For the supplied SPOT weights, unpack `VideoLive-SPOT-adapter.zip` under `checkpoints/` and add `--adapter checkpoints/SPOT`. For a locally trained adapter, pass `--adapter outputs/spot/update-4190/adapter`. Completed episodes are saved individually. To continue an interrupted run, repeat its command with `--resume` using the same model and media. Both base and adapted runs share the same verified frame cache. A cache entry binds the manifest video SHA-256, path, source offset, clip duration, sampling interval and OpenCV version. The first decode checks the source bytes. Supply `--data-root` once to populate the `v2/` cache. Legacy JPEG directories remain untouched.
+
+Each launch fingerprints the base, upstream Python files, processor, optional adapter and manifest. On Linux, set `VIDEOLIVE_HASH_CACHE` to a trusted private directory on local storage to reuse SHA-256 digests for shards of at least 256 MiB. Cached digests depend on the resolved path, device, inode, size, modification time and change time. Leave it unset to rehash every launch. The first launch after an upgrade should use a new output directory. Older path-only runs lack the identity needed for a safe resume. A new run writes a per-episode receipt and checks both output files on resume. An incomplete episode is preserved under a separate name when its replacement is ready.
+
+### Which state is shared?
+
+| Path | First turn | Question | History |
+| --- | --- | --- | --- |
+| Natural stream | 500 ms or earlier clip end, including frame zero | First turn | One native session |
+| Content probe | Annotated phase | Every query | Fresh prefix each time |
+| Action probe | First identifiable phase | Every query | Separate carried display and session |
+| Training | 0 ms | Every turn | Only the teacher advances the detached prefix |
+
+Decoding uses a per-episode RGB cache bounded at 128 MiB. Both modes use grouped vision attention. Only inference enables tiled long-prefix attention and final-logit projection. The model environment can run `python -m unittest discover -s tests` to check attention values, gradients, media reuse and resume behavior.
 
 The output contains two JSONL files.
 

@@ -1,4 +1,7 @@
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,6 +12,7 @@ from videolive.cli import main
 from videolive.semantics import build_judge_task
 
 
+@unittest.skipIf(fcntl is None, "the GPU judge uses POSIX file locks")
 class JudgeResumeTests(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()

@@ -1,13 +1,14 @@
 """Collect MMDuet2 trajectories and four-phase queries for semantic scoring."""
 
 import argparse
-import hashlib
 import json
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from uuid import uuid4
 
-from .media import frame_paths, read_manifest
+from ..identity import digest_record, sha256_file, snapshot
+from .media import INTERVAL_MS, frame_paths, read_manifest, run_inputs
 from .mmduet2 import CONTENT_PROMPT, NATIVE_SYSTEM_PROMPT, load_client
 from .phases import compute_probe_timepoints, reference_at_phase
 
@@ -21,7 +22,7 @@ def natural_events(session, row, frames):
     # The player also issues a final tick at the clip end. A partial final
     # interval conveys elapsed time and has no new frame.
     first = True
-    for t in sorted(set(range(500, duration + 1, 500)) | {duration}):
+    for t in sorted(set(range(INTERVAL_MS, duration + 1, INTERVAL_MS)) | {duration}):
         # The first decision sees both the opening frame and the first tick.
         paths = [frames[0]] if first else []
         if t in frames and t != 0:
@@ -70,6 +71,22 @@ def phase_queries(session, row, frames):
     return records
 
 
+OUTPUTS = ("natural.jsonl", "probe.jsonl")
+
+
+def receipt(folder, run_id, row):
+    return dict(run=run_id, trajectory=row["trajectory_id"],
+                sha256={name: sha256_file(folder / name) for name in OUTPUTS})
+
+
+def complete(folder, run_id, row):
+    try:
+        saved = json.loads((folder / "receipt.json").read_text(encoding="utf-8"))
+        return saved == receipt(folder, run_id, row)
+    except (FileNotFoundError, ValueError):
+        return False
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("configs/core400.jsonl"))
@@ -88,11 +105,10 @@ def main(argv=None):
         if args.limit < 1:
             parser.error("--limit must be positive")
         rows = rows[:args.limit]
-    inputs = dict(first_decision_ms=500,
-        manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
-        count=len(rows), weights=str(args.weights.resolve()), upstream=str(args.upstream.resolve()),
-        adapter=str(args.adapter.resolve()) if args.adapter else None, cache=str(args.cache.resolve()),
-        data_root=str(args.data_root.resolve()) if args.data_root else None)
+    inputs = run_inputs(args, training=False)
+    inputs.update(first_decision_ms=INTERVAL_MS, count=len(rows),
+                  adapter=snapshot(args.adapter) if args.adapter else None)
+    run_id = digest_record(inputs)
     header = args.output / "inputs.json"
     if args.resume:
         if not header.is_file() or json.loads(header.read_text()) != inputs:
@@ -107,7 +123,7 @@ def main(argv=None):
     session = None
     for index, row in enumerate(rows):
         saved = episodes / f"{index:04d}"
-        if saved.is_dir():
+        if complete(saved, run_id, row):
             continue
         if session is None:
             import torch
@@ -120,10 +136,14 @@ def main(argv=None):
                 with (result / name).open("x", encoding="utf-8") as stream:
                     for event in collect(session, row, frames):
                         stream.write(json.dumps(event, ensure_ascii=False) + "\n")
+            (result / "receipt.json").write_text(json.dumps(receipt(result, run_id, row)), encoding="utf-8")
+            if saved.exists():
+                saved.rename(episodes / f"{index:04d}.incomplete-{uuid4().hex}")
             result.rename(saved)
+        session.clear_frames()
         print(row["trajectory_id"], flush=True)
     with TemporaryDirectory(dir=args.output) as tmp:
-        for name in ("natural.jsonl", "probe.jsonl"):
+        for name in OUTPUTS:
             combined = Path(tmp) / name
             with combined.open("wb") as output:
                 for index in range(len(rows)):

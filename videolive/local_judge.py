@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 
 from .evaluation import read_jsonl
-from .semantics import PROTOCOL_ID, parse_verdict
+from .identity import snapshot as identify_snapshot
+from .semantics import PROTOCOL_ID, parse_verdict, task_id
 
 
 def _generate(tasks, snapshot):
@@ -28,17 +29,9 @@ def _generate(tasks, snapshot):
 
 
 def _run_identity(snapshot, tasks):
-    # Identify the local weights and tokenizer without reading every weight shard.
-    files = {}
-    for path in sorted(snapshot.iterdir()):
-        if path.is_file() and (path.suffix in {".safetensors", ".bin", ".model", ".jinja", ".tiktoken"}
-                or path.name.endswith((".index.json", "config.json"))
-                or path.name.startswith(("tokenizer", "vocab", "merges", "special_tokens", "added_tokens", "chat_template"))):
-            stat = path.stat()
-            files[path.name] = [stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
     ids = "\n".join(task["task_id"] for task in tasks)
     return dict(protocol=PROTOCOL_ID, generation="greedy-bf16-no-thinking-8192-v1",
-                model=str(snapshot), files=files, tasks_sha256=hashlib.sha256(ids.encode()).hexdigest())
+                model=identify_snapshot(snapshot), tasks_sha256=hashlib.sha256(ids.encode()).hexdigest())
 
 
 def _completed(stream, tasks, *, partial):
@@ -72,7 +65,7 @@ def run_judge(task_path, model_path, output, *, resume=False):
         raise ValueError("expected a nonempty prompt file")
     seen = set()
     for task in tasks:
-        key = hashlib.sha256((PROTOCOL_ID + "\n" + task["prompt"]).encode()).hexdigest()
+        key = task_id(task["prompt"])
         if task["protocol_id"] != PROTOCOL_ID or task["task_id"] != key or key in seen:
             raise ValueError("invalid or duplicate semantic task")
         seen.add(key)

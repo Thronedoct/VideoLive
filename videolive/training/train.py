@@ -2,18 +2,18 @@
 
 import argparse
 from collections import defaultdict
-import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from videolive.models.media import frame_paths, read_manifest
+from videolive.identity import digest_record, sha256_file, snapshot
+from videolive.models.media import INTERVAL_MS, frame_paths, read_manifest, run_inputs
 from .recipe import DEFAULT_SCHEDULE, read_schedule, reference_at, target_reply, verify_schedule
 
 
-def trajectory_backward(model, processor, row, job, frames):
+def trajectory_backward(model, processor, row, job, frames, feature_cache=None):
     import torch
-    from .streaming import StreamState, commit_turn, prepare_turn, turn_batch, turn_loss
+    from .streaming import StreamState, TurnImage, commit_turn, prepare_turn, turn_batch, turn_loss
 
     by_time = defaultdict(list)
     for t, public, reply in job["instances"]:
@@ -22,18 +22,20 @@ def trajectory_backward(model, processor, row, job, frames):
     state = StreamState.empty()
     model.reset_status()
     model.rope_deltas = None
-    for t in range(0, row["duration_ms"], 500):
+    for t in range(0, row["duration_ms"], INTERVAL_MS):
         teacher = target_reply(reference_at(row, t), state.public_answer)
-        chunk = [{"media_time_ms": t, "path": frames[t]}]
-        teacher_batch = turn_batch(processor, row, chunk, t, state.public_answer, teacher, first=t == 0)
-        visual_cache = {}
-        canonical = prepare_turn(model, teacher_batch, state, visual_cache=visual_cache, visual_key=t)
+        image = TurnImage(processor, frames[t])
+
+        def prepare(public, reply):
+            batch = turn_batch(image, row, t, public, reply)
+            return prepare_turn(model, batch, state, image, feature_cache)
+
+        canonical = prepare(state.public_answer, teacher)
         for public, reply in by_time[t]:
             if (public, reply) == (state.public_answer, teacher):
                 prepared = canonical
             else:
-                batch = turn_batch(processor, row, chunk, t, public, reply, first=t == 0)
-                prepared = prepare_turn(model, batch, state, visual_cache=visual_cache, visual_key=t)
+                prepared = prepare(public, reply)
             loss = turn_loss(model, prepared, state)
             if not torch.isfinite(loss):
                 raise ValueError(f"Nonfinite loss at {row['trajectory_id']} / {t} ms")
@@ -44,8 +46,7 @@ def trajectory_backward(model, processor, row, job, frames):
 def train(args, rows, schedule):
     import torch
     from peft import get_peft_model, LoraConfig, PeftModel
-    from videolive.models.mmduet2 import load_base
-    from videolive.models.vision_attention import install_grouped_vision_attention
+    from videolive.models.mmduet2 import configure_attention, load_base
 
     jobs = schedule["trajectories"]
     sizes = schedule["update_sizes"]
@@ -54,9 +55,8 @@ def train(args, rows, schedule):
         raise ValueError("Invalid update range or checkpoint interval")
     if args.output.exists():
         raise FileExistsError(f"Select a new checkpoint directory: {args.output}")
-    inputs = dict(manifest=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
-                  schedule=hashlib.sha256(DEFAULT_SCHEDULE.read_bytes()).hexdigest(),
-                  weights=str(args.weights.resolve()), upstream=str(args.upstream.resolve()))
+    inputs = run_inputs(args, training=True)
+    inputs["schedule"] = sha256_file(DEFAULT_SCHEDULE)
     torch.manual_seed(17)
     torch.set_num_threads(4)
     model, processor = load_base(args.weights, args.upstream, args.device)
@@ -66,6 +66,8 @@ def train(args, rows, schedule):
         resume_state = torch.load(args.resume / "state.pt", map_location="cpu", weights_only=True)
         if resume_state.get("inputs") != inputs:
             raise ValueError("Resume checkpoint uses different data or base model")
+        if resume_state.get("adapter") != snapshot(args.resume / "adapter")["sha256"]:
+            raise ValueError("Resume adapter differs from the one saved with this optimizer")
         start = resume_state["updates"]
         if not 0 < start < end:
             raise ValueError("Resume checkpoint is outside the requested update range")
@@ -74,7 +76,13 @@ def train(args, rows, schedule):
         trained = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.0, bias="none",
             target_modules=r"model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)"))
     base = trained.get_base_model()
-    install_grouped_vision_attention(base)
+    configure_attention(base, training=True)
+    feature_cache = None
+    if args.feature_cache:
+        if any(p.requires_grad for p in base.visual.parameters()):
+            raise ValueError("Feature caching requires a frozen vision tower")
+        feature_cache = args.feature_cache / digest_record(dict(
+            inputs=inputs, dtype=str(base.visual.dtype), device=torch.cuda.get_device_name(args.device)))
     trained.train()
     trained.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     parameters = [p for p in trained.parameters() if p.requires_grad]
@@ -93,7 +101,7 @@ def train(args, rows, schedule):
             job = jobs[(visits + offset) % len(jobs)]
             row = rows[job["trajectory_id"]]
             frames = frame_paths(row, args.cache, args.data_root)
-            trajectory_backward(base, processor, row, job, frames)
+            trajectory_backward(base, processor, row, job, frames, feature_cache)
         for parameter in parameters:
             if parameter.grad is not None:
                 parameter.grad.div_(size)
@@ -106,6 +114,7 @@ def train(args, rows, schedule):
                 folder = Path(tmp) / "checkpoint"
                 trained.save_pretrained(folder / "adapter")
                 torch.save(dict(updates=update + 1, inputs=inputs, optimizer=optimizer.state_dict(),
+                                adapter=snapshot(folder / "adapter")["sha256"],
                                 cpu_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state(args.device)),
                            folder / "state.pt")
                 folder.rename(args.output / f"update-{update+1:04d}")
@@ -119,6 +128,7 @@ def main(argv=None):
     parser.add_argument("--upstream", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--data-root", type=Path)
+    parser.add_argument("--feature-cache", type=Path, help="Optional local frozen vision feature directory")
     parser.add_argument("--output", type=Path, help="New directory for this run or continuation")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--save-every", type=int, default=128, metavar="UPDATES")
