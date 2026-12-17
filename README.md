@@ -27,7 +27,7 @@ Across 29 baseline configurations, the best system completes **23.50%** of answe
 
 ## News
 
-- **December 2026** — VideoLive was accepted at ICLR 2027.
+- **December 2026** — 🎉 VideoLive was accepted at ICLR 2027.
 
 ## Quick start
 
