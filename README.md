@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://openreview.net/forum?id=bLx8SNwU8u">Paper</a> ·
-  <a href="website/README.md">Project page &amp; demo</a> ·
+  <a href="https://thronedoct.github.io/VideoLive/">Project page &amp; demo</a> ·
   <a href="docs/data.md">Dataset</a> ·
   <a href="docs/evaluation.md">Evaluation</a> ·
   <a href="#leaderboard">Leaderboard</a> ·
@@ -30,6 +30,8 @@ Across 29 baseline configurations, the best system completes **23.50%** of answe
 - **December 2026** — 🎉 VideoLive was accepted at ICLR 2027.
 
 ## Quick start
+
+Explore four recorded cases in the [interactive demo](https://thronedoct.github.io/VideoLive/). For offline use, download [VideoLive.html](https://github.com/Thronedoct/VideoLive/releases/download/v1.0.0/VideoLive.html) and open it in a browser. You can also [build the demo locally](website/README.md).
 
 ### Replay the published result on CPU
 

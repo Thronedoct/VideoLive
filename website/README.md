@@ -1,6 +1,6 @@
 # VideoLive project page
 
-From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory website` and open [the preview](http://127.0.0.1:8000/). The checked-in preview runs without a build step or remote scripts. It omits private repository links.
+Open the [live demo](https://thronedoct.github.io/VideoLive/) or preview it locally. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory website` and open [the preview](http://127.0.0.1:8000/). The local preview runs without a build step or remote scripts. It omits repository links by default.
 
 ## Paper and citation
 

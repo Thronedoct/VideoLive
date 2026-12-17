@@ -12,6 +12,7 @@ license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt"]
 requires-python = ">=3.10"
 
 [project.urls]
+Homepage = "https://thronedoct.github.io/VideoLive/"
 Repository = "https://github.com/Thronedoct/VideoLive"
 Paper = "https://openreview.net/forum?id=bLx8SNwU8u"
 
