@@ -285,6 +285,7 @@ async function initResults() {
       Object.keys(columns).forEach((key) => {
         const value = result[key];
         const cell = el(key === "system" ? "th" : "td", typeof value === "number" ? value.toFixed(2) : value);
+        cell.dataset.key = key;
         if (key === "system") {
           cell.scope = "row";
           if (result.system.endsWith("Omni-Flash-Realtime")) {
@@ -362,7 +363,7 @@ copyBib.addEventListener("click", async () => {
 });
 
 if (window.projectRepository) {
-  for (const [id, path] of [["codeLink", ""], ["weightsLink", "/releases/tag/v0.1.0"], ["dataLink", "/blob/main/docs/data.md"]]) {
+  for (const [id, path] of [["codeLink", ""], ["weightsLink", "/releases/tag/v0.1.0"], ["dataGuide", "/blob/main/docs/data.md"]]) {
     byId(id).href = window.projectRepository + path;
     byId(id).hidden = false;
   }

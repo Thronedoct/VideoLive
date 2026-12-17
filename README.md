@@ -2,7 +2,7 @@
 <h1 align="center">VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents</h1>
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 <p align="center">Jiahang&nbsp;Deng<sup>1</sup>, Peize&nbsp;He<sup>2</sup>, Rui&nbsp;Huang<sup>2</sup>, Lingxiao&nbsp;Jing<sup>2</sup>, Tinghao&nbsp;Wang<sup>2</sup>, Yuxuan&nbsp;Shi<sup>2</sup>, Zhirong&nbsp;Shen<sup>2</sup>, Yiting&nbsp;Shao<sup>2</sup>, Yaosong&nbsp;Du<sup>2</sup>, Lingbei&nbsp;Meng<sup>3</sup></p>
-<p align="center"><sup>1</sup> Shanghai Jiao Tong University<br><sup>2</sup> University of Electronic Science and Technology of China<br><sup>3</sup> The Chinese University of Hong Kong Shenzhen</p>
+<p align="center"><sup>1</sup> Shanghai Jiao Tong University<br><sup>2</sup> University of Electronic Science and Technology of China<br><sup>3</sup> The Chinese University of Hong Kong, Shenzhen</p>
 <!-- paper:end -->
 
 <p align="center">
@@ -66,10 +66,15 @@ The ring groups videos by content: **MAN** = object manipulation, **DSP** = disp
 
 **[All 29 baselines, SPOT and the human reference (CSV)](results/core400.csv)** · [Per-trajectory records](results/baselines/) · [Transfer results](results/transfer.csv)
 
-Overall averages LCS, Valid Answer Time, Understanding and Temporal decision on Core-400.
+Selected results on Core-400 include the human reference, four baselines and the MMDuet2 comparison with SPOT. Overall averages LCS, Valid Answer Time, Understanding and Temporal decision.
 
 | System | LCS | Valid Answer Time | Understanding | Temporal decision | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Human | 19.00 | 43.04 | 40.67 | 42.51 | 36.30 |
+| Gemini 3.8 Flash | 23.50 | 45.04 | 39.92 | 37.69 | 36.54 |
+| GPT-6 Sol | 20.75 | 42.14 | 40.67 | 34.27 | 34.46 |
+| Qwen3.8-Omni-Flash-Realtime | 14.79 | 36.82 | 37.26 | 42.34 | 32.80 |
+| Qwen3.8-27B | 17.00 | 29.76 | 31.17 | 37.62 | 28.89 |
 | MMDuet2 | 3.25 | 8.95 | 21.33 | 28.23 | 15.44 |
 | MMDuet2 + SPOT | 8.50 | 22.60 | 31.00 | 40.77 | 25.72 |
 

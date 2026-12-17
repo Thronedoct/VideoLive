@@ -1,5 +1,6 @@
 // Run with Node and Playwright against the offline preview or a local static server.
 const assert = require("node:assert/strict");
+const {readFileSync} = require("node:fs");
 const {resolve} = require("node:path");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
@@ -17,6 +18,15 @@ async function test(page, url) {
     return video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime * 1000 - ms) < 10;
   }, ms);
   await seeked(6000);
+  await page.click("#dataLink");
+  assert.equal(new URL(page.url()).hash, "#dataset");
+  assert.ok(await page.locator("#dataset").evaluate(el => Math.abs(el.getBoundingClientRect().top) < 2));
+  const repo = await page.evaluate(() => window.projectRepository);
+  for (const [id, suffix] of [["#codeLink", ""], ["#weightsLink", "/releases/tag/v0.1.0"],
+                             ["#dataGuide", "/blob/main/docs/data.md"]]) {
+    assert.equal(await page.isVisible(id), Boolean(repo));
+    if (repo) assert.equal(await page.getAttribute(id, "href"), repo + suffix);
+  }
   assert.equal(await page.locator(".authors span").count(), 10);
   assert.equal(await page.locator(".institutions span").count(), 3);
   assert.equal(await page.locator('meta[name="citation_author"]').count(), 10);
@@ -33,11 +43,22 @@ async function test(page, url) {
   await page.evaluate(() => { navigator.clipboard.writeText = null; });
   await page.click("#copyBib");
   assert.equal(await page.evaluate(() => window.getSelection().toString()), bib);
-  const file = page.waitForEvent("download");
-  await page.click('a[download="videolive.bib"]');
-  const download = await file;
-  assert.equal(require("node:fs").readFileSync(await download.path(), "utf8").trim(), bib);
+  for (const [filename, source] of [["videolive.bib", "videolive.bib"],
+                                     ["VideoLive-results.csv", "results.csv"],
+                                     ["VideoLive-provenance.json", "provenance.json"]]) {
+    const file = page.waitForEvent("download");
+    await page.click('a[download="' + filename + '"]');
+    const download = await file;
+    assert.equal(download.suggestedFilename(), filename);
+    const bytes = readFileSync(await download.path());
+    assert.deepEqual(bytes, readFileSync(resolve(__dirname, "../data", source)));
+    if (filename === "videolive.bib") assert.equal(bytes.toString("utf8").trim(), bib);
+  }
   await page.waitForSelector("#tableBody tr");
+  for (const area of ["#tableHead", "#tableBody"]) {
+    assert.equal(await page.locator(area + ' [data-key="interface"]').first()
+      .evaluate(el => getComputedStyle(el).textAlign), "left");
+  }
   assert.equal(await text("#sourceId"), "video_2984");
   assert.equal(await text("#reference"), "No annotated action");
   assert.match(await text(".answer:first-child"), /Held since 1.50/);
@@ -100,7 +121,7 @@ async function test(page, url) {
   await page.click("#restart");
   await page.waitForFunction(() => !document.querySelector("#player").paused);
   assert.deepEqual(errors, []);
-  console.log("Passed: authors, citation copy, fallback, download, 4 sizes, 4 videos, both comparisons, sorting, filters, 10 repairs and playback.");
+  console.log("Passed: authors, navigation, citation copy, fallback, 3 downloads, alignment, 4 sizes, 4 videos, both comparisons, sorting, filters, 10 repairs and playback.");
 }
 
 (async () => {

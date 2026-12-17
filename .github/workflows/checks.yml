@@ -36,7 +36,8 @@ jobs:
           python website/tools/build_data.py
           git diff --exit-code -- website
           python website/tools/export.py --offline "$RUNNER_TEMP/preview.html"
+          python website/tools/export.py --offline "$RUNNER_TEMP/release.html" --repository "$GITHUB_REPOSITORY"
       - name: Exercise video playback, scoring and table controls
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          CHROME_CHANNEL=chrome node website/tools/check_site.cjs "$RUNNER_TEMP/preview.html"
+          CHROME_CHANNEL=chrome node website/tools/check_site.cjs "$RUNNER_TEMP/preview.html" "$RUNNER_TEMP/release.html"

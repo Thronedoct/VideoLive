@@ -88,8 +88,12 @@ class ReleaseDataTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         displayed = [
             [cell.strip() for cell in line.strip("|").split("|")]
-            for line in readme.splitlines() if line.startswith("|")
+            for line in readme.split("## Leaderboard", 1)[1].split("\n## ", 1)[0].splitlines()
+            if line.startswith("|")
         ]
-        for system in ("MMDuet2", "MMDuet2 + SPOT"):
-            row = table[system]
-            self.assertIn([system, row["lcs"], row["vat"], row["understanding"], row["decision"], row["overall"]], displayed)
+        systems = [row[0] for row in displayed[2:]]
+        self.assertEqual(len(systems), len(set(systems)))
+        self.assertTrue({"Human", "MMDuet2", "MMDuet2 + SPOT"}.issubset(systems))
+        for system, *values in displayed[2:]:
+            expected = [table[system][key] for key in ("lcs", "vat", "understanding", "decision", "overall")]
+            self.assertEqual(values, expected, system)
