@@ -18,7 +18,7 @@ The first command rebuilds the public data, comparisons, slider values and summa
 
 For a browser check, install the Node package `playwright` and its Chromium browser, then run `node website/tools/check_site.cjs VideoLive.html`. Pass a local page URL as a second argument to verify both builds. The test exercises four widths, both model pairs, all four clips, seeking, playback, filters, sorting and all ten repair times.
 
-Pages deployment is manual. After public release, merge the project page into the default branch, enable GitHub Actions as the Pages source, then run **Publish the VideoLive project page** on that branch. The workflow only exports static assets and data. A push never publishes the page.
+Pages deployment is manual. For a public repository, select GitHub Actions as the Pages source and run **Publish the VideoLive project page** on the default branch. The workflow only exports static assets and data. A push never publishes the page.
 
 ## Benchmark data
 

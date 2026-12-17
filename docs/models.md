@@ -29,7 +29,7 @@ echo 'fdad599f36972c3c9cc32d8fe2006181b6c7939413d8b6fcd488e987a3fbf0f6  VideoLiv
   unzip -n VideoLive-SPOT-adapter.zip -d checkpoints
 ~~~
 
-The archive includes the Qwen Research License and notice. Its adapter weights are unchanged for the ICLR code release.
+**Built with Qwen.** The weights are for non-commercial research and evaluation under the [Qwen Research License](https://huggingface.co/wangyueqian/MMDuet2/blob/main/LICENSE). The archive includes the license and notice. Its adapter weights are unchanged for the ICLR code release.
 
 ## Collect a run
 

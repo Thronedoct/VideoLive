@@ -15,11 +15,32 @@ def hash_file(path):
     return digest.hexdigest()
 
 
+def check_media(row, sources):
+    """Catch mismatched modalities even when a wrong file has a matching hash."""
+    video = Path(row["video_path"])
+    audio = Path(row["audio_path"]) if row.get("audio_path") else None
+    digests = row.get("media_sha256", {})
+    identifier = row["trajectory_id"]
+    if row.get("dataset") == "perception_test":
+        expected = video.parent.parent / "audios" / video.with_suffix(".wav").name
+        if audio != expected or row.get("audio_embedded_in_video"):
+            raise ValueError(f"{identifier}: expected separate audio at {expected}")
+    if audio and not row.get("audio_embedded_in_video"):
+        if video == audio or (digests.get("video") and digests["video"] == digests.get("audio")):
+            raise ValueError(f"{identifier}: separate audio must differ from the video")
+    if row.get("source_video_id"):
+        key = (row.get("dataset"), row["source_video_id"])
+        media = (video, audio, digests.get("video"), digests.get("audio"))
+        if sources.setdefault(key, media) != media:
+            raise ValueError(f"{identifier}: inconsistent media paths or hashes for {key[1]}")
+
+
 def prepare(manifest, root, output, verify):
     root = root.resolve(strict=True)
     if not root.is_dir():
         raise ValueError("The data root must be a directory")
     digests = {}
+    sources = {}
     rows = []
     ids = set()
     with manifest.open(encoding="utf-8") as stream:
@@ -29,6 +50,7 @@ def prepare(manifest, root, output, verify):
             if identifier in ids:
                 raise ValueError(f"Duplicate trajectory {identifier}")
             ids.add(identifier)
+            check_media(row, sources)
             for kind in ("video", "audio"):
                 key = kind + "_path"
                 relative = row.get(key)

@@ -48,7 +48,7 @@ Expected scores include **LCS 8.50**, **VAT 22.60** and **Overall 25.72**. The c
 
 ## Dataset
 
-Core-400 follows one answer lifecycle in each of 400 videos, with 100 videos each for Retention, Replacement, Withdrawal, and Formation.
+Core-400 follows one answer lifecycle in each of 400 videos, with 100 videos each for Retention, Replacement, Withdrawal, and Formation. SPOT trains on 1,100 separate videos. Both sets draw from the official Perception Test `valid` pool and CaptainCook4D, with [no shared source recordings](docs/data.md#how-videolive-separates-training-and-evaluation).
 
 ![Core-400 composition by lifecycle and content family, video durations by source, and total observation time per lifecycle.](assets/core400-overview.png)
 
@@ -113,7 +113,9 @@ To train the adapter, follow the [SPOT training guide](docs/spot.md). You can ve
 
 ## License
 
-The original code is licensed under [Apache-2.0](LICENSE). See [source credits and terms](NOTICE.md) for datasets and external models. The [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0) include the Qwen Research License and their own notice.
+- **Code.** VideoLive's original software uses [Apache-2.0](LICENSE).
+- **SPOT weights.** Built with Qwen. The [MMDuet2 adapter](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0) is for **non-commercial research and evaluation** under the [Qwen Research License](https://huggingface.co/wangyueqian/MMDuet2/blob/main/LICENSE). Commercial use requires a separate license from Alibaba Cloud.
+- **Data and media.** The source annotations, videos and adapted excerpts retain their [dataset-specific terms and credits](NOTICE.md).
 
 ## Contact
 

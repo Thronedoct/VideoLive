@@ -20,7 +20,7 @@ Start with the [runnable custom adapter](../examples/custom_model/). It uses the
 
 Record a natural interaction and four phase probes for each trajectory. The model adapter writes `natural.jsonl` and `probe.jsonl` in the chosen output directory. The following commands assume a full Core-400 run. For a subset, supply its manifest and omit `--core400`. For GPU inference, follow the [MMDuet2 interface instructions](models.md).
 
-Set `JUDGE_MODEL_DIR` to a local Hugging Face checkpoint. The reference setup uses Qwen3.8-27B with PyTorch 2.8.0, Transformers 5.8.1 and Accelerate 1.15.0. The judge runs on one CUDA GPU with enough memory for the BF16 weights. Use a separate environment for MMDuet2 inference, which requires Transformers 4.49.0.
+Set `JUDGE_MODEL_DIR` to a local Hugging Face checkpoint. The reference setup uses Qwen3.8-27B with PyTorch 2.8.0, Transformers 5.8.1 and Accelerate 1.15.0. The judge uses Linux file locks and one CUDA GPU with enough memory for the BF16 weights. Use a separate environment for MMDuet2 inference, which requires Transformers 4.49.0.
 
 ```bash
 python -m videolive judge-tasks \

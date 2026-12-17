@@ -1,8 +1,22 @@
 # Data
 
-Core-400 contains 400 source videos and one trajectory per video. Retention, Replacement, Withdrawal and Formation each contribute 100 trajectories. The corpus draws 360 videos from Perception Test and 40 from CaptainCook4D. The SPOT training manifest contains 2,276 trajectories from 1,100 other source videos.
+## How VideoLive separates training and evaluation
 
-Download the source media from the [Perception Test repository](https://github.com/google-deepmind/perception_test) and [CaptainCook4D project](https://captaincook4d.github.io/captain-cook/) under each dataset's terms. The manifests specify the exact filenames. Under your media directory the layout is:
+VideoLive assigns **whole source recordings** to SPOT training or Core-400 evaluation. A training video can supply several trajectories. Core-400 uses one trajectory per video, with 100 each for Retention, Replacement, Withdrawal and Formation.
+
+| Source | SPOT videos | SPOT trajectories | Core-400 videos | Core-400 trajectories |
+| --- | ---: | ---: | ---: | ---: |
+| Perception Test (official `valid` split) | 1,000 | 1,913 | 360 | 360 |
+| CaptainCook4D | 100 | 363 | 40 | 40 |
+| Total | 1,100 | 2,276 | 400 | 400 |
+
+Both [SPOT](../configs/spot-train.jsonl) and [Core-400](../configs/core400.jsonl) use Perception Test's official `valid` pool. The two VideoLive sets share **zero source IDs, video hashes or separate audio hashes**. These checks cover the released manifests. They do not measure overlap with a base model's pretraining data.
+
+Run `python -m unittest discover -s tests -p test_release_data.py` from the repository root to check the split without downloading media.
+
+## Prepare source media
+
+Download the source media from the [Perception Test repository](https://github.com/google-deepmind/perception_test) and [CaptainCook4D project](https://captaincook4d.github.io/captain-cook/) under each dataset's terms. Perception Test pairs each MP4 with a WAV of the same stem. CaptainCook4D stores audio in the video and has a null `audio_path`. The manifests specify the exact filenames relative to your media directory.
 
 ```text
 PerceptionTest/raw/valid/videos/video_10751.mp4
@@ -15,6 +29,7 @@ Run from the repository root. Set `DATA_ROOT` to your media directory. Omit the 
 ```bash
 python scripts/prepare_data.py --data-root "$DATA_ROOT" --manifest configs/core400.jsonl
 python scripts/prepare_data.py --data-root "$DATA_ROOT" --manifest configs/spot-train.jsonl
+python scripts/prepare_data.py --data-root "$DATA_ROOT" --manifest configs/spot-train.jsonl --verify-hashes
 python scripts/prepare_data.py --data-root "$DATA_ROOT" --manifest configs/core400.jsonl --verify-hashes --output outputs/core400-local.jsonl
 ```
 

@@ -6,4 +6,6 @@ The [Apache License 2.0](LICENSE) applies to VideoLive's original software. The 
 
 **CaptainCook4D.** Peddi et al., *CaptainCook4D: A Dataset for Understanding Errors in Procedural Activities*. VideoLive uses recipe step labels and annotated intervals to construct its questions and timelines. The authors identify Apache-2.0 as the dataset license. The annotations repository also distributes an MIT notice, reproduced here with its original copyright attribution. [Upstream dataset terms](https://github.com/CaptainCook4D/annotations#license--consent) · [Annotation repository notice](licenses/CaptainCook4D-annotations.txt)
 
+**SPOT LoRA adapter for MMDuet2.** Built with Qwen. Use of the weights is limited to non-commercial research and evaluation under the [Qwen Research License](https://huggingface.co/wangyueqian/MMDuet2/blob/main/LICENSE). Commercial use requires a separate license from Alibaba Cloud. The adapter archive includes the license and attribution notice. Retain them when redistributing the weights and follow the license's redistribution conditions.
+
 **External models and media.** Obtain the source videos, MMDuet2 implementation and model weights from their original distributors under the corresponding terms. [Media setup](docs/data.md) · [Model setup and upstream sources](docs/models.md)
