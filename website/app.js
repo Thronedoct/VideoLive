@@ -341,6 +341,26 @@ async function initResults() {
   render();
 }
 
+const copyBib = byId("copyBib");
+let resetCopy;
+copyBib.addEventListener("click", async () => {
+  clearTimeout(resetCopy);
+  const citation = byId("bibtex");
+  try {
+    await navigator.clipboard.writeText(citation.textContent + "\n");
+    copyBib.textContent = "Copied";
+  } catch {
+    // Local files and browsers with restricted clipboard access still allow manual copying.
+    const range = document.createRange();
+    range.selectNodeContents(citation);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyBib.textContent = "Selected · copy manually";
+  }
+  resetCopy = setTimeout(() => { copyBib.textContent = "Copy BibTeX"; }, 3500);
+});
+
 if (window.projectRepository) {
   for (const [id, path] of [["codeLink", ""], ["weightsLink", "/releases/tag/v0.1.0"], ["dataLink", "/blob/main/docs/data.md"]]) {
     byId(id).href = window.projectRepository + path;

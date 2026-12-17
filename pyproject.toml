@@ -4,12 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "videolive"
-version = "0.1.0"
+version = "1.0.0"
 description = "Stateful evaluation of streaming audio-visual agents"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt"]
 requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/Thronedoct/VideoLive"
+Paper = "https://openreview.net/forum?id=bLx8SNwU8u"
 
 [project.scripts]
 videolive = "videolive.cli:main"

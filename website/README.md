@@ -2,6 +2,10 @@
 
 From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory website` and open [the preview](http://127.0.0.1:8000/). The checked-in preview runs without a build step or remote scripts. It omits private repository links.
 
+## Paper and citation
+
+[CITATION.cff](../CITATION.cff) supplies the paper title, author order, affiliations and contact addresses. To update the README, project page and [BibTeX](data/videolive.bib), install PyYAML and run `python website/tools/sync_paper.py` from the repository root. Add `--check` to verify the generated text without writing files. CPU scoring and site export do not require PyYAML.
+
 ## Build and verify
 
 ```sh
@@ -34,7 +38,7 @@ Run `python website/tools/build_findings.py` from the repository root to regener
 
 ## Media
 
-The four videos and derived stills are excerpts of **Perception Test** (Pătrăucean et al., NeurIPS 2023), © 2022 DeepMind Technologies Limited. Files were trimmed to the published trajectory interval, resized and transcoded. Each still was extracted from the corresponding excerpt. Source video IDs, start times and durations are in [provenance](data/provenance.json). [Original dataset and license notice](https://github.com/google-deepmind/perception_test#license-and-disclaimer) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Dataset paper](https://openreview.net/forum?id=HYEGXFnPoq).
+The four videos and derived stills, including the two cropped images in the [sharing preview](assets/social.png), are excerpts of **Perception Test** (Pătrăucean et al., NeurIPS 2023), © 2022 DeepMind Technologies Limited. Files were trimmed to the published trajectory interval, resized and transcoded. Each still was extracted from the corresponding excerpt. Source video IDs, start times and durations are in [provenance](data/provenance.json). [Original dataset and license notice](https://github.com/google-deepmind/perception_test#license-and-disclaimer) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Dataset paper](https://openreview.net/forum?id=HYEGXFnPoq).
 
 - Replacement — `video_2418`
 - Retention — `video_4154`

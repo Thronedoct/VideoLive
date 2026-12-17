@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "Please cite the ICLR 2027 paper when using VideoLive or SPOT."
+title: VideoLive
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: https://github.com/Thronedoct/VideoLive
+authors:
+  - name: VideoLive contributors
+contact:
+  - name: VideoLive
+    email: oct0pus@sjtu.edu.cn
+  - name: VideoLive
+    email: dengjh2019@163.com
+preferred-citation:
+  type: conference-paper
+  title: "VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents"
+  collection-title: International Conference on Learning Representations
+  year: 2027
+  url: https://openreview.net/forum?id=bLx8SNwU8u
+  authors:
+    - given-names: Jiahang
+      family-names: Deng
+      affiliation: Shanghai Jiao Tong University
+    - given-names: Peize
+      family-names: He
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Rui
+      family-names: Huang
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Lingxiao
+      family-names: Jing
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Tinghao
+      family-names: Wang
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Yuxuan
+      family-names: Shi
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Zhirong
+      family-names: Shen
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Yiting
+      family-names: Shao
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Yaosong
+      family-names: Du
+      affiliation: University of Electronic Science and Technology of China
+    - given-names: Lingbei
+      family-names: Meng
+      affiliation: The Chinese University of Hong Kong Shenzhen

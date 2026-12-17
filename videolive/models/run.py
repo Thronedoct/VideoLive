@@ -74,6 +74,14 @@ def phase_queries(session, row, frames):
 OUTPUTS = ("natural.jsonl", "probe.jsonl")
 
 
+def collect_episode(session, row, frames, folder, *, append=False):
+    """Write one natural stream and its independent probes to an episode folder or a combined stream."""
+    for name, collect in (("natural.jsonl", natural_events), ("probe.jsonl", phase_queries)):
+        with (folder / name).open("a" if append else "x", encoding="utf-8") as stream:
+            for event in collect(session, row, frames):
+                stream.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
 def receipt(folder, run_id, row):
     return dict(run=run_id, trajectory=row["trajectory_id"],
                 sha256={name: sha256_file(folder / name) for name in OUTPUTS})
@@ -132,10 +140,7 @@ def main(argv=None):
         with TemporaryDirectory(dir=episodes) as work, torch.inference_mode():
             result = Path(work) / "episode"
             result.mkdir()
-            for name, collect in (("natural.jsonl", natural_events), ("probe.jsonl", phase_queries)):
-                with (result / name).open("x", encoding="utf-8") as stream:
-                    for event in collect(session, row, frames):
-                        stream.write(json.dumps(event, ensure_ascii=False) + "\n")
+            collect_episode(session, row, frames, result)
             (result / "receipt.json").write_text(json.dumps(receipt(result, run_id, row)), encoding="utf-8")
             if saved.exists():
                 saved.rename(episodes / f"{index:04d}.incomplete-{uuid4().hex}")

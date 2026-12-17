@@ -1,37 +1,37 @@
-# VideoLive
+<!-- paper:start -->
+<h1 align="center">VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents</h1>
+<p align="center"><strong>Accepted at ICLR 2027</strong></p>
+<p align="center">Jiahang&nbsp;Deng<sup>1</sup>, Peize&nbsp;He<sup>2</sup>, Rui&nbsp;Huang<sup>2</sup>, Lingxiao&nbsp;Jing<sup>2</sup>, Tinghao&nbsp;Wang<sup>2</sup>, Yuxuan&nbsp;Shi<sup>2</sup>, Zhirong&nbsp;Shen<sup>2</sup>, Yiting&nbsp;Shao<sup>2</sup>, Yaosong&nbsp;Du<sup>2</sup>, Lingbei&nbsp;Meng<sup>3</sup></p>
+<p align="center"><sup>1</sup> Shanghai Jiao Tong University<br><sup>2</sup> University of Electronic Science and Technology of China<br><sup>3</sup> The Chinese University of Hong Kong Shenzhen</p>
+<!-- paper:end -->
 
-**Benchmarking Stateful Real-Time Audio-Visual Agents**
+<p align="center">
+  <a href="https://openreview.net/forum?id=bLx8SNwU8u">Paper</a> ·
+  <a href="website/README.md">Project page &amp; demo</a> ·
+  <a href="docs/data.md">Dataset</a> ·
+  <a href="docs/evaluation.md">Evaluation</a> ·
+  <a href="#leaderboard">Leaderboard</a> ·
+  <a href="https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0">SPOT weights</a> ·
+  <a href="#citation">Cite</a>
+</p>
 
-A video keeps playing after an agent answers. VideoLive measures whether the agent can publish an answer when the evidence supports it, keep it visible while it remains valid, and update it when the scene changes. Agents choose **ANSWER**, **WAIT**, or **REPAIR** on the stream.
+## Overview
 
-[Paper](https://openreview.net/forum?id=bLx8SNwU8u) · [Project page and offline demo](website/README.md) · [Core-400 data](docs/data.md) · [Scoring protocol](docs/evaluation.md) · [Run MMDuet2](docs/models.md) · [Train SPOT](docs/spot.md) · [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0)
+**Can an agent keep its answer up to date as a video unfolds?** In VideoLive, an agent can publish an answer (**ANSWER**), leave it on screen (**WAIT**) or change it (**REPAIR**). We track what viewers see throughout the video.
 
 ![An agent watches someone pour water and then stir a drink. It publishes the first activity and updates the displayed answer when it recognizes the second.](assets/answer-lifecycle.png)
 
 *Video frames from Perception Test, © 2022 DeepMind Technologies Limited, adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-## Core-400 at a glance
+Across 29 baseline configurations, the best system completes **23.50%** of answer lifecycles. SPOT teaches an agent to condition each decision on the answer already on screen. On MMDuet2, it raises lifecycle completion from **3.25% to 8.50%**.
 
-Core-400 follows one answer lifecycle in each of 400 videos, with 100 videos each for Retention, Replacement, Withdrawal, and Formation.
+## News
 
-![Core-400 composition by lifecycle and content family, video durations by source, and total observation time per lifecycle.](assets/core400-overview.png)
+- **December 2026** — VideoLive was accepted at ICLR 2027.
 
-The ring groups videos by content: **MAN** = object manipulation, **DSP** = display and gestures, **CTL** = access and controls, **CK** = cooking procedures, and **SO** = simulated or other actions. The 360 Perception Test clips have a median duration of 6.25 seconds, while the 40 CaptainCook4D clips have a median duration of 48.29 seconds. Together they span 84.59 minutes. [Explore the per-video data.](results/composition/core400_figure_records.csv)
+## Quick start
 
-## Results
-
-Across 29 baseline configurations, the strongest baseline completes **23.5%** of answer lifecycles. SPOT raises MMDuet2's Lifecycle Completion Score (LCS) from **3.25 to 8.50** and its Overall score from **15.44 to 25.72**. Overall averages LCS, Valid Answer Time, Understanding, and Temporal decision.
-
-| System | LCS | Valid Answer Time | Understanding | Temporal decision | Overall |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MMDuet2 | 3.25 | 8.95 | 21.33 | 28.23 | 15.44 |
-| MMDuet2 + SPOT | 8.50 | 22.60 | 31.00 | 40.77 | 25.72 |
-
-The [full results](results/core400.csv) include all 29 baselines, the human reference and MMDuet2 + SPOT. The [trajectory records](results/baselines/) give individual decisions and scores, and the [interface guide](docs/interfaces.md) describes the 16 incremental configurations. The [transfer results](results/transfer.csv) compare MMDuet2, ordinary SFT and SPOT on StreamingBench, RIVER and OVO-Bench.
-
-[Coverage](results/baselines/coverage.csv) is 400/400 for 27 baselines. Both Omni-Flash Realtime configurations have 399/400, with the same missing Withdrawal example. All scores use the applicable observations.
-
-## Replay the published result on CPU
+### Replay the published result on CPU
 
 From the repository root, use Python 3.10 or later to score all 400 SPOT trajectories from their logged actions and cached judgments. This takes only the Python standard library.
 
@@ -44,9 +44,40 @@ python -m videolive score --core400 --manifest configs/core400.jsonl \
 
 See the [replay bundle](results/spot-core400/) for all eight metrics or the [single-trajectory example](docs/evaluation.md#try-one-trajectory) for a worked scoring example.
 
+Expected scores include **LCS 8.50**, **VAT 22.60** and **Overall 25.72**. The command reuses the recorded predictions and does not download videos or weights.
+
+## Dataset
+
+Core-400 follows one answer lifecycle in each of 400 videos, with 100 videos each for Retention, Replacement, Withdrawal, and Formation.
+
+![Core-400 composition by lifecycle and content family, video durations by source, and total observation time per lifecycle.](assets/core400-overview.png)
+
+The ring groups videos by content: **MAN** = object manipulation, **DSP** = display and gestures, **CTL** = access and controls, **CK** = cooking procedures, and **SO** = simulated or other actions. The 360 Perception Test clips have a median duration of 6.25 seconds, while the 40 CaptainCook4D clips have a median duration of 48.29 seconds. Together they span 84.59 minutes. [Explore the per-video data.](results/composition/core400_figure_records.csv)
+
+[Core-400 manifest](configs/core400.jsonl) · [SPOT training manifest](configs/spot-train.jsonl) · [Download the original media and verify hashes](docs/data.md)
+
+## Evaluation
+
+- **Try your own model.** Run the [CPU adapter example](examples/custom_model/) with `python -m examples.custom_model.run --output outputs/demo`. It collects actions and probes, then scores one synthetic episode with cached verdicts.
+- **Score new predictions.** Follow the [evaluation guide](docs/evaluation.md#score-a-new-model) to prepare semantic judgments and compute all eight metrics.
+- **Compare interfaces.** The [interface guide](docs/interfaces.md) summarizes the 16 incremental configurations. The included model runner supports MMDuet2 with or without SPOT.
+
+## Leaderboard
+
+**[All 29 baselines, SPOT and the human reference (CSV)](results/core400.csv)** · [Per-trajectory records](results/baselines/) · [Transfer results](results/transfer.csv)
+
+Overall averages LCS, Valid Answer Time, Understanding and Temporal decision on Core-400.
+
+| System | LCS | Valid Answer Time | Understanding | Temporal decision | Overall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MMDuet2 | 3.25 | 8.95 | 21.33 | 28.23 | 15.44 |
+| MMDuet2 + SPOT | 8.50 | 22.60 | 31.00 | 40.77 | 25.72 |
+
+[Coverage](results/baselines/coverage.csv) is 400/400 for 27 baselines. Both Omni-Flash Realtime configurations have 399/400, with the same missing Withdrawal example. All scores use the applicable observations.
+
 ## Run SPOT on four videos
 
-Set up the [MMDuet2 environment and base weights](docs/models.md), then unpack `VideoLive-SPOT-adapter.zip` under `checkpoints/`. Set `DATA_ROOT` to the [source media directory](docs/data.md). The example uses four short Perception Test videos, one per lifecycle type.
+Set up the [MMDuet2 environment and base weights](docs/models.md), then [verify and unpack the SPOT archive](docs/models.md#verify-the-spot-download) under `checkpoints/`. Set `DATA_ROOT` to the [source media directory](docs/data.md). The example uses four short Perception Test videos, one per lifecycle type.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m videolive.models.run \
@@ -57,10 +88,35 @@ CUDA_VISIBLE_DEVICES=0 python -m videolive.models.run \
 
 The runner writes the agent's time-stamped decisions to `natural.jsonl` and four probe records per video to `probe.jsonl` in the output directory. In the Replacement example (`video_2139`), the recorded run publishes at 1.0 s and updates the answer at 6.5 s and 9.0 s.
 
+To train the adapter, follow the [SPOT training guide](docs/spot.md). You can verify all 2,276 training trajectories and the five-epoch schedule on CPU with `python -m videolive.training.train --verify`.
+
 ## Citation
 
-[VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents](https://openreview.net/forum?id=bLx8SNwU8u). Use the OpenReview record for the paper's current citation. For the adapter, include the release tag `v0.1.0`.
+[Download BibTeX](website/data/videolive.bib) · [Citation metadata](CITATION.cff)
+
+<!-- bibtex:start -->
+
+```bibtex
+@inproceedings{deng2027videolive,
+  title     = {{VideoLive}: Benchmarking Stateful Real-Time Audio-Visual Agents},
+  author    = {Jiahang Deng and Peize He and Rui Huang and
+               Lingxiao Jing and Tinghao Wang and Yuxuan Shi and
+               Zhirong Shen and Yiting Shao and Yaosong Du and
+               Lingbei Meng},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=bLx8SNwU8u}
+}
+```
+
+<!-- bibtex:end -->
 
 ## License
 
-VideoLive's original software is licensed under [Apache-2.0](LICENSE). See the [source credits and terms](NOTICE.md) for the annotations and external models used by the benchmark.
+The original code is licensed under [Apache-2.0](LICENSE). See [source credits and terms](NOTICE.md) for datasets and external models. The [SPOT weights](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0) include the Qwen Research License and their own notice.
+
+## Contact
+
+<!-- contact:start -->
+<a href="mailto:oct0pus@sjtu.edu.cn">oct0pus@sjtu.edu.cn</a> · <a href="mailto:dengjh2019@163.com">dengjh2019@163.com</a>
+<!-- contact:end -->

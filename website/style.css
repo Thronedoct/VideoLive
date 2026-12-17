@@ -32,9 +32,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .resources {flex-wrap:wrap;justify-content:center;gap:22px}
 .resources a {color:var(--body);font-size:14px;text-decoration:none;font-weight:600}
 .resources a:hover {text-decoration:underline;color:var(--blue)}
-h1 {margin:30px auto 12px;font-size:clamp(34px,3.7vw,51px);letter-spacing:-.045em;font-weight:750}
+.venue {color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.05em;margin-top:23px}
+h1 {margin:8px auto 16px;max-width:915px;font-size:clamp(34px,3.6vw,49px);letter-spacing:-.045em;font-weight:750}
 h1 span {color:var(--blue)}
-.tagline {font-size:clamp(16px,1.4vw,19px);color:var(--muted)}
+.authors,.institutions {display:flex;flex-wrap:wrap;justify-content:center;text-wrap:balance}
+.authors {max-width:620px;margin:auto;gap:2px 17px;color:var(--ink);font-size:17px;font-weight:500}
+.authors span {white-space:nowrap}
+.paper-header sup {color:var(--blue);font-weight:600;font-size:.7em;line-height:0}
+.institutions {color:var(--muted);margin-top:10px;font-size:13.5px;gap:2px 18px}
+.tagline {font-size:clamp(16px,1.4vw,19px);font-weight:600;letter-spacing:-.015em;margin-bottom:13px}
+#replay {padding-top:22px;border-top:1px solid var(--line)}
+.cite-box {max-width:825px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.cite-actions {display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:14px;padding:10px 18px;border-bottom:1px solid var(--line)}
+#copyBib {margin-left:auto;font-size:14px;font-weight:600;color:white;background:var(--blue);padding:7px 13px;border:0;border-radius:6px}
+#copyBib:hover {background:#074d49}
+.cite-box pre {margin:0;padding:15px 18px 20px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace}
+.contacts {margin-top:20px;line-height:1.9}
+.contacts strong {margin-right:8px}
+.contacts a {white-space:nowrap}
+@media(max-width:980px) {
+  .institutions {display:block}
+  .institutions span {display:block}
+}
 .teaser {background:var(--panel)}
 .teaser {border-block:1px solid var(--line);padding:29px 0 25px}
 .teaser figure {width:min(850px,calc(100% - 36px))}
@@ -166,7 +185,15 @@ th[aria-sort="descending"] button::after {content:" ↓"}
   .resources a {font-size:13px}
   .brand {font-size:17px}
   .brand i {width:22px}
-  h1 {margin:20px auto 9px;font-size:clamp(26px,6.5vw,35px)}
+  .venue {margin-top:15px;font-size:12px}
+  .authors {gap:2px 11px;font-size:14px;max-width:570px}
+  .institutions {margin-top:8px;font-size:12px;line-height:1.4}
+  .cite-box pre {font-size:12px;padding:12px}
+  .cite-actions {padding:10px;gap:10px;font-size:13px}
+  .contacts {font-size:14px}
+  .contacts strong {display:block}
+  #replay {padding-top:15px}
+  h1 {margin:6px auto 12px;font-size:clamp(26px,6.5vw,35px)}
   .tagline {font-size:15px;line-height:1.35}
   .paper-header {padding-bottom:16px}
   .switches {margin-bottom:9px;padding:3px;gap:1px}
@@ -205,6 +232,11 @@ th[aria-sort="descending"] button::after {content:" ↓"}
 @media(max-width:480px) {
   .brand {display:none}
   .resources {justify-content:space-between;gap:5px}
+  .resources a {font-size:12px}
+  .cite-actions {justify-content:center}
+  #copyBib {margin-left:0}
+  .authors {font-size:13px;gap:1px 9px}
+  .institutions {max-width:330px;margin-inline:auto}
   .select-group {flex:1 0 43%}
   .toolbar {margin-bottom:6px}
   #allColumns {float:right;margin-top:-38px}

@@ -20,6 +20,17 @@ huggingface-cli download wangyueqian/MMDuet2 --local-dir checkpoints/MMDuet2
 
 Set `DATA_ROOT` as described in the [data guide](data.md). `--weights` points to the checkpoint directory containing model shards and tokenizer files. `--upstream` points to the matching checkout's `proactive_eval` directory. The native implementation uses PyTorch SDPA. Each GPU process should see its own device as `cuda:0`.
 
+## Verify the SPOT download
+
+For SPOT, download [VideoLive-SPOT-adapter.zip from v0.1.0](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0) into the repository root. On Linux, verify the archive before unpacking it into a fresh destination.
+
+~~~bash
+echo 'fdad599f36972c3c9cc32d8fe2006181b6c7939413d8b6fcd488e987a3fbf0f6  VideoLive-SPOT-adapter.zip' | sha256sum -c - &&
+  unzip -n VideoLive-SPOT-adapter.zip -d checkpoints
+~~~
+
+The archive includes the Qwen Research License and notice. Its adapter weights are unchanged for the ICLR code release.
+
 ## Collect a run
 
 From the repository root, create a one-trajectory input to exercise the full inference and scoring path. Use a new output directory for each run.

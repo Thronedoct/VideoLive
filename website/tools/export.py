@@ -9,7 +9,7 @@ import shutil
 
 SITE = Path(__file__).resolve().parents[1]
 TYPES = {".webm": "video/webm", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
-         ".png": "image/png", ".csv": "text/csv", ".json": "application/json", ".pdf": "application/pdf"}
+         ".bib": "application/x-bibtex", ".png": "image/png", ".csv": "text/csv", ".json": "application/json", ".pdf": "application/pdf"}
 
 
 def embed(relative):
@@ -56,6 +56,18 @@ def main():
             shutil.copytree(SITE / path, args.site / path)
         for path in ("index.html", "style.css", "app.js"):
             shutil.copyfile(SITE / path, args.site / path)
+        if args.repository:
+            owner, repo = args.repository.split("/")
+            home = f"https://{owner.lower()}.github.io/{repo}/"
+            preview = f"""<link rel="canonical" href="{home}">
+<meta property="og:url" content="{home}">
+<meta property="og:image" content="{home}assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An agent updates the action from opening a bottle to pouring.">
+<meta name="twitter:image" content="{home}assets/social.png">"""
+            index = args.site / "index.html"
+            index.write_bytes(index.read_text(encoding="utf-8").replace("<!-- hosted-preview -->", preview).encode())
         (args.site / "config.js").write_bytes(config.encode())
 
 

@@ -17,6 +17,26 @@ async function test(page, url) {
     return video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime * 1000 - ms) < 10;
   }, ms);
   await seeked(6000);
+  assert.equal(await page.locator(".authors span").count(), 10);
+  assert.equal(await page.locator(".institutions span").count(), 3);
+  assert.equal(await page.locator('meta[name="citation_author"]').count(), 10);
+  assert.equal(await page.locator('.contacts a[href^="mailto:"]').count(), 2);
+  const bib = await text("#bibtex");
+  assert.match(bib, /^@inproceedings\{deng2027videolive,/);
+  // Stub writes so the browser check never overwrites a developer's clipboard.
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
+    value: {writeText: async s => { window.testCopy = s; }}
+  }));
+  await page.click("#copyBib");
+  assert.equal(await page.evaluate(() => window.testCopy), bib + "\n");
+  assert.equal(await text("#copyBib"), "Copied");
+  await page.evaluate(() => { navigator.clipboard.writeText = null; });
+  await page.click("#copyBib");
+  assert.equal(await page.evaluate(() => window.getSelection().toString()), bib);
+  const file = page.waitForEvent("download");
+  await page.click('a[download="videolive.bib"]');
+  const download = await file;
+  assert.equal(require("node:fs").readFileSync(await download.path(), "utf8").trim(), bib);
   await page.waitForSelector("#tableBody tr");
   assert.equal(await text("#sourceId"), "video_2984");
   assert.equal(await text("#reference"), "No annotated action");
@@ -80,7 +100,7 @@ async function test(page, url) {
   await page.click("#restart");
   await page.waitForFunction(() => !document.querySelector("#player").paused);
   assert.deepEqual(errors, []);
-  console.log("Passed: 4 sizes, 4 videos, both comparisons, sorting, filters, 10 repairs and playback.");
+  console.log("Passed: authors, citation copy, fallback, download, 4 sizes, 4 videos, both comparisons, sorting, filters, 10 repairs and playback.");
 }
 
 (async () => {

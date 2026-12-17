@@ -1,7 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><meta name="description" content="Explore how real-time audio-visual agents publish, retain and repair an answer as a video unfolds. Replay four benchmark episodes and compare results on Core-400.">
-<title>VideoLive · Stateful real-time audio-visual agents</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="app.js" defer></script></head>
+<!-- paper-meta:start -->
+<title>VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents · ICLR 2027</title>
+<meta name="citation_title" content="VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents">
+<meta name="citation_author" content="Jiahang Deng">
+<meta name="citation_author" content="Peize He">
+<meta name="citation_author" content="Rui Huang">
+<meta name="citation_author" content="Lingxiao Jing">
+<meta name="citation_author" content="Tinghao Wang">
+<meta name="citation_author" content="Yuxuan Shi">
+<meta name="citation_author" content="Zhirong Shen">
+<meta name="citation_author" content="Yiting Shao">
+<meta name="citation_author" content="Yaosong Du">
+<meta name="citation_author" content="Lingbei Meng">
+<meta name="citation_conference_title" content="International Conference on Learning Representations">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_abstract_html_url" content="https://openreview.net/forum?id=bLx8SNwU8u">
+<meta property="og:title" content="VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents · ICLR 2027">
+<!-- paper-meta:end -->
+<meta property="og:type" content="website">
+<meta property="og:description" content="Can a video agent keep an answer up to date? Replay four episodes and explore 29 baselines and SPOT on Core-400.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- hosted-preview -->
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="app.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <main id="main">
 <header class="paper-header">
@@ -17,12 +39,16 @@
         <a href="#citation">Cite</a>
       </div>
     </nav>
-    <h1><span>VideoLive:</span> Benchmarking Stateful<br class="desktop-break"> Real-Time Audio-Visual Agents</h1>
-    <p class="tagline">The video keeps playing. Can an agent keep its answer up to date?</p>
+<!-- byline:start -->
+<p class="venue">Accepted at ICLR 2027</p>
+<h1><span>VideoLive:</span> Benchmarking Stateful Real-Time Audio-Visual Agents</h1>
+<p class="authors"><span>Jiahang Deng<sup>1</sup></span> <span>Peize He<sup>2</sup></span> <span>Rui Huang<sup>2</sup></span> <span>Lingxiao Jing<sup>2</sup></span> <span>Tinghao Wang<sup>2</sup></span> <span>Yuxuan Shi<sup>2</sup></span> <span>Zhirong Shen<sup>2</sup></span> <span>Yiting Shao<sup>2</sup></span> <span>Yaosong Du<sup>2</sup></span> <span>Lingbei Meng<sup>3</sup></span></p>
+<p class="institutions"><span><sup>1</sup> Shanghai Jiao Tong University</span> <span><sup>2</sup> University of Electronic Science and Technology of China</span> <span><sup>3</sup> The Chinese University of Hong Kong Shenzhen</span></p>
+<!-- byline:end -->
   </div>
 </header>
 <section id="replay" class="wrap" aria-labelledby="demoTitle">
-  <h2 id="demoTitle" class="sr">Compare recorded answers on the same video</h2>
+  <h2 id="demoTitle" class="tagline">The video keeps playing. Can an agent keep its answer up to date?</h2>
   <div class="switches" id="caseList" role="group" aria-label="Choose a lifecycle"></div>
   <article class="replay-card">
     <div class="watch">
@@ -85,7 +111,7 @@
 </figure></section>
 <section id="scoring" class="section wrap"><h2>How a lifecycle is scored</h2>
   <dl class="metric-guide">
-    <div><dt>Lifecycle Completion Score (LCS)</dt><dd>The percentage of clips with a valid first answer and a successful follow-up. In Retention, the display must stay correct for the final two seconds. When the reference changes, the agent has two seconds to publish a correct repair.</dd></div>
+    <div><dt>Lifecycle Completion Score (LCS)</dt><dd>The percentage of clips with a valid first answer and a successful follow-up. In Retention, the display must stay correct from the evaluation anchor through the next two seconds. When the reference changes, the agent has two seconds to publish a correct repair.</dd></div>
     <div><dt>Valid Answer Time (VAT)</dt><dd>The percentage of supported time during which the display is correct, averaged across clips. A late repair still earns credit for the time the updated answer stays correct.</dd></div>
   </dl>
   <div class="timing-example">
@@ -208,6 +234,29 @@
 </section>
 <section id="citation" class="section wrap">
   <h2>Citation</h2>
-  <p><a href="https://openreview.net/forum?id=bLx8SNwU8u">VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents</a>. See OpenReview for the current author list and citation. For the released SPOT adapter, include version <code>v0.1.0</code>.</p>
+  <div class="cite-box">
+    <div class="cite-actions">
+      <a href="https://openreview.net/forum?id=bLx8SNwU8u">Paper on OpenReview ↗</a>
+      <a href="data/videolive.bib" download="videolive.bib">Download .bib</a>
+      <button id="copyBib" type="button" aria-live="polite">Copy BibTeX</button>
+    </div>
+<!-- bibtex:start -->
+<pre><code id="bibtex">@inproceedings{deng2027videolive,
+  title     = {{VideoLive}: Benchmarking Stateful Real-Time Audio-Visual Agents},
+  author    = {Jiahang Deng and Peize He and Rui Huang and
+               Lingxiao Jing and Tinghao Wang and Yuxuan Shi and
+               Zhirong Shen and Yiting Shao and Yaosong Du and
+               Lingbei Meng},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=bLx8SNwU8u}
+}</code></pre>
+<!-- bibtex:end -->
+  </div>
+  <p class="contacts"><strong>Contact</strong>
+<!-- contact:start -->
+<a href="mailto:oct0pus@sjtu.edu.cn">oct0pus@sjtu.edu.cn</a> · <a href="mailto:dengjh2019@163.com">dengjh2019@163.com</a>
+<!-- contact:end -->
+  </p>
 </section>
 <footer id="credits"><div class="wrap footer"><div><b>VideoLive</b><p><a href="https://openreview.net/forum?id=bLx8SNwU8u">Paper on OpenReview ↗</a> &nbsp; <a href="data/provenance.json">Data provenance</a></p></div><p>Video excerpts and stills from <a href="https://github.com/google-deepmind/perception_test">Perception Test</a>, Pătrăucean et al. © 2022 DeepMind Technologies Limited. Adapted by trimming, resizing and transcoding under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></footer></main><noscript>Enable JavaScript to play the synchronized trace and sort the results. The <a href="data/results.csv">complete results CSV</a> is available directly.</noscript></body></html>
