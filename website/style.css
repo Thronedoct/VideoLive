@@ -41,6 +41,8 @@ h1 span {color:var(--blue)}
 .authors span {white-space:nowrap}
 .paper-header sup {color:var(--blue);font-weight:600;font-size:.7em;line-height:0}
 .institutions {color:var(--muted);margin-top:10px;font-size:13.5px;gap:2px 18px}
+.correspondence {color:var(--muted);margin-top:4px;font-size:13px}
+.paper-header .correspondence sup {font-size:1em;vertical-align:baseline}
 .tagline {font-size:clamp(16px,1.4vw,19px);font-weight:600;letter-spacing:-.015em;margin-bottom:13px}
 #replay {padding-top:22px;border-top:1px solid var(--line)}
 .cite-box {max-width:825px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}

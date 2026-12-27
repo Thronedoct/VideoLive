@@ -4,6 +4,8 @@ Open the [live demo](https://thronedoct.github.io/VideoLive/) or preview it loca
 
 ## Paper and citation
 
+The `CORRESPONDING_AUTHOR` setting in [sync_paper.py](tools/sync_paper.py) identifies one author by full name. The envelope appears only in the visible bylines. The email addresses in the project contact section are for code and data inquiries.
+
 [CITATION.cff](../CITATION.cff) supplies the paper title, author order, affiliations and contact addresses. To update the README, project page and [BibTeX](data/videolive.bib), install PyYAML and run `python website/tools/sync_paper.py` from the repository root. Add `--check` to verify the generated text without writing files. CPU scoring and site export do not require PyYAML.
 
 ## Build and verify

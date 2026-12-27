@@ -28,10 +28,15 @@ async function test(page, url) {
     if (repo) assert.equal(await page.getAttribute(id, "href"), repo + suffix);
   }
   assert.equal(await page.locator(".authors span").count(), 10);
+  assert.deepEqual(await page.locator(".authors span").filter({hasText: "✉"}).allTextContents(),
+    ["Lingbei Meng3,✉"]);
+  assert.equal(await text(".correspondence"), "✉ Corresponding author");
   assert.equal(await page.locator(".institutions span").count(), 3);
   assert.equal(await page.locator('meta[name="citation_author"]').count(), 10);
+  assert.equal(await page.locator('meta[name="citation_author"][content="Lingbei Meng"]').count(), 1);
   assert.equal(await page.locator('.contacts a[href^="mailto:"]').count(), 2);
   const bib = await text("#bibtex");
+  assert.ok(bib.includes("Lingbei Meng}") && !bib.includes("✉"));
   assert.match(bib, /^@inproceedings\{deng2027videolive,/);
   // Stub writes so the browser check never overwrites a developer's clipboard.
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {

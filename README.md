@@ -1,8 +1,8 @@
 <!-- paper:start -->
 <h1 align="center">VideoLive: Benchmarking Stateful Real-Time Audio-Visual Agents</h1>
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
-<p align="center">Jiahang&nbsp;Deng<sup>1</sup>, Peize&nbsp;He<sup>2</sup>, Rui&nbsp;Huang<sup>2</sup>, Lingxiao&nbsp;Jing<sup>2</sup>, Tinghao&nbsp;Wang<sup>2</sup>, Yuxuan&nbsp;Shi<sup>2</sup>, Zhirong&nbsp;Shen<sup>2</sup>, Yiting&nbsp;Shao<sup>2</sup>, Yaosong&nbsp;Du<sup>2</sup>, Lingbei&nbsp;Meng<sup>3</sup></p>
-<p align="center"><sup>1</sup> Shanghai Jiao Tong University<br><sup>2</sup> University of Electronic Science and Technology of China<br><sup>3</sup> The Chinese University of Hong Kong, Shenzhen</p>
+<p align="center">Jiahang&nbsp;Deng<sup>1</sup>, Peize&nbsp;He<sup>2</sup>, Rui&nbsp;Huang<sup>2</sup>, Lingxiao&nbsp;Jing<sup>2</sup>, Tinghao&nbsp;Wang<sup>2</sup>, Yuxuan&nbsp;Shi<sup>2</sup>, Zhirong&nbsp;Shen<sup>2</sup>, Yiting&nbsp;Shao<sup>2</sup>, Yaosong&nbsp;Du<sup>2</sup>, Lingbei&nbsp;Meng<sup>3,✉</sup></p>
+<p align="center"><sup>1</sup> Shanghai Jiao Tong University<br><sup>2</sup> University of Electronic Science and Technology of China<br><sup>3</sup> The Chinese University of Hong Kong, Shenzhen<br><sup>✉</sup> Corresponding author</p>
 <!-- paper:end -->
 
 <p align="center">
@@ -124,7 +124,7 @@ To train the adapter, follow the [SPOT training guide](docs/spot.md). You can ve
 - **SPOT weights.** Built with Qwen. The [MMDuet2 adapter](https://github.com/Thronedoct/VideoLive/releases/tag/v0.1.0) is for **non-commercial research and evaluation** under the [Qwen Research License](https://huggingface.co/wangyueqian/MMDuet2/blob/main/LICENSE). Commercial use requires a separate license from Alibaba Cloud.
 - **Data and media.** The source annotations, videos and adapted excerpts retain their [dataset-specific terms and credits](NOTICE.md).
 
-## Contact
+## Code and data inquiries
 
 <!-- contact:start -->
 <a href="mailto:oct0pus@sjtu.edu.cn">oct0pus@sjtu.edu.cn</a> · <a href="mailto:dengjh2019@163.com">dengjh2019@163.com</a>

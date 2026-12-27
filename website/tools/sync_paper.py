@@ -10,6 +10,7 @@ from build_findings import replace_region
 
 SITE = Path(__file__).resolve().parents[1]
 ROOT = SITE.parent
+CORRESPONDING_AUTHOR = "Lingbei Meng"
 
 
 def render():
@@ -20,7 +21,13 @@ def render():
     names = [f"{a['given-names']} {a['family-names']}" for a in paper["authors"]]
     institutions = list(dict.fromkeys(a["affiliation"] for a in paper["authors"]))
     indices = [institutions.index(a["affiliation"]) + 1 for a in paper["authors"]]
-    authors = [f"{escape(n)}<sup>{i}</sup>" for n, i in zip(names, indices)]
+    if names.count(CORRESPONDING_AUTHOR) != 1:
+        raise ValueError("The corresponding author must match exactly one paper author")
+    authors = [
+        f"{escape(n)}<sup>{i}{',✉' if n == CORRESPONDING_AUTHOR else ''}</sup>"
+        for n, i in zip(names, indices)
+    ]
+    correspondence = "<sup>✉</sup> Corresponding author"
     affiliations = [f"<sup>{i}</sup> {escape(v)}" for i, v in enumerate(institutions, 1)]
     emails = " · ".join(f'<a href="mailto:{c["email"]}">{c["email"]}</a>' for c in cff["contact"])
     lines = [" and ".join(names[i:i + 3]) for i in range(0, len(names), 3)]
@@ -39,7 +46,7 @@ def render():
         f'<h1 align="center">{escape(title)}</h1>',
         f'<p align="center"><strong>Accepted at ICLR {year}</strong></p>',
         '<p align="center">' + ", ".join(a.replace(" ", "&nbsp;") for a in authors) + "</p>",
-        '<p align="center">' + "<br>".join(affiliations) + "</p>",
+        '<p align="center">' + "<br>".join([*affiliations, correspondence]) + "</p>",
     ])
     md = replace_region(md, "bibtex", ["", "```bibtex", bib, "```", ""])
     yield readme, replace_region(md, "contact", [emails])
@@ -60,6 +67,7 @@ def render():
         f'<h1><span>{escape(label)}:</span> {escape(subtitle)}</h1>',
         '<p class="authors">' + " ".join(f'<span>{a}</span>' for a in authors) + '</p>',
         '<p class="institutions">' + " ".join(f'<span>{a}</span>' for a in affiliations) + '</p>',
+        f'<p class="correspondence">{correspondence}</p>',
     ])
     page = replace_region(page, "bibtex", [f'<pre><code id="bibtex">{escape(bib)}</code></pre>'])
     yield index, replace_region(page, "contact", [emails])
